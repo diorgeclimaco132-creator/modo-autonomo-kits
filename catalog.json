@@ -1,5 +1,19 @@
 [
   {
+    "slug": "ep-99-test",
+    "keyword": "EP",
+    "titlePt": "Teste PT",
+    "summaryPt": "Teste PT",
+    "format": "Short & Reel 9:16",
+    "kitPageUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-99-test/",
+    "zipUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-99-test/ep-99-test-kit.zip",
+    "githubFolderUrl": "https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-99-test",
+    "youtubeLongUrl": null,
+    "youtubeShortUrl": null,
+    "instagramMediaId": null,
+    "publishedAt": "2026-12-08T07:01:26.859Z"
+  },
+  {
     "slug": "ep-03-firecrawl-deep-radar",
     "keyword": "FIRECRAWL",
     "titlePt": "Crie um Radar de Concorrência Autônomo por R$ 25/mês",
@@ -12,20 +26,6 @@
     "youtubeShortUrl": "https://youtu.be/BzkOf5gwS4Q",
     "instagramMediaId": "MEDIA_777",
     "publishedAt": "2026-12-08T06:44:42.518Z"
-  },
-  {
-    "slug": "ep-99-test",
-    "keyword": "EP",
-    "titlePt": "Teste PT",
-    "summaryPt": "Teste PT",
-    "format": "Short & Reel 9:16",
-    "kitPageUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-99-test/",
-    "zipUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-99-test/ep-99-test-kit.zip",
-    "githubFolderUrl": "https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-99-test",
-    "youtubeLongUrl": null,
-    "youtubeShortUrl": null,
-    "instagramMediaId": null,
-    "publishedAt": "2026-12-08T06:44:32.281Z"
   },
   {
     "slug": "ep-youtube-growth-produtora-remotion",
