@@ -6,6 +6,7 @@
 
 ## Kits Disponíveis
 
+- **`ZAP24H`** — [Agente Comercial Autônomo no WhatsApp na Sua Própria VPS (Sem Mensalidade)](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-whatsapp-vendedor-vps-24h/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-whatsapp-vendedor-vps-24h/ep-whatsapp-vendedor-vps-24h-kit.zip))
 - **`PRODUTORA`** — [Montei uma Produtora com 11 Agentes de IA em VPS de R$ 45,49/mês (Claude Code + Remotion + Paperclip)](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-youtube-growth-produtora-remotion/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-youtube-growth-produtora-remotion/ep-youtube-growth-produtora-remotion-kit.zip) · [YouTube](https://youtu.be/Y5DmR6dJ4eo))
 - **`DESKVOICE`** — [PABX Asterisk com IA de Voz em Tempo Real por R$ 0,08 o Minuto](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-deskvoice-secretaria-ia-pabx/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-deskvoice-secretaria-ia-pabx/ep-deskvoice-secretaria-ia-pabx-kit.zip) · [YouTube Short](https://youtu.be/7pl0KFlNgK4))
 - **`RADAR`** — [Crie um Radar de Concorrência Autônomo por R$ 25/mês](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-03-firecrawl-deep-radar/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-03-firecrawl-deep-radar/ep-03-firecrawl-deep-radar-kit.zip) · [YouTube](https://youtu.be/S4tZ3N9LdpY))

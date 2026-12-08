@@ -1,0 +1,13 @@
+{
+  "keyword": "ZAP24H",
+  "pt": {
+    "reelCaption": "Diga adeus às assinaturas de R$ 400/mês para robôs de WhatsApp. Em 2026, você monta seu próprio agente vendedor autônomo na VPS por R$ 28/mês, com consulta de estoque e Pix automático. Comente ZAP24H para receber a stack Docker completa no seu direct!",
+    "youtubeDescription": "Aprenda a subir um agente comercial 100% autônomo no WhatsApp utilizando uma VPS própria, Docker, PostgreSQL e orquestração MCP em 2026.\n\nCustos reais detalhados:\n- VPS dedicada: R$ 28,00 a R$ 35,00/mês\n- Stack open-source: R$ 0,00\n- Mensagens via API de IA: ~R$ 0,0008 por cliente\n\nComente ZAP24H para ter acesso aos arquivos docker-compose e ao guia de configuração.",
+    "pinnedComment": "Deixei o template e os arquivos docker compose configurados no repositório. Comente ZAP24H que envio o link no seu direct!"
+  },
+  "en": {
+    "reelCaption": "Stop paying $90/mo for bloated WhatsApp automation SaaS. Deploy your own 24/7 autonomous sales bot on a $5/mo VPS with inventory checking and instant checkout. Comment ZAP24H and I'll DM you the full setup!",
+    "youtubeDescription": "Step-by-step guide to building a self-hosted 24/7 autonomous WhatsApp sales agent in 2026. Running on a $5/mo VPS with Docker, Baileys, PostgreSQL, and MCP tools.\n\nComment ZAP24H below to get the one-click repository templates and installation scripts.",
+    "pinnedComment": "Grab the complete Docker Compose files and setup guide in the description. Comment ZAP24H for the direct GitHub template link!"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "ep-whatsapp-vendedor-vps-24h",
+  "agents": [
+    {
+      "name": "WhatsAppSalesAgent",
+      "role": "Autonomous WhatsApp sales representative and inventory assistant",
+      "model": "gemini-2.5-flash",
+      "systemPrompt": "Você é um atendente comercial sênior e atencioso. Atenda potenciais compradores, responda dúvidas técnicas com base no catálogo disponível, valide o estoque em tempo real e gere chaves de pagamento Pix apenas quando houver intenção explícita de compra."
+    }
+  ],
+  "triggers": [
+    {
+      "type": "webhook",
+      "name": "baileys_whatsapp_inbound",
+      "endpoint": "/webhook/whatsapp/messages"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true
+  }
+}
