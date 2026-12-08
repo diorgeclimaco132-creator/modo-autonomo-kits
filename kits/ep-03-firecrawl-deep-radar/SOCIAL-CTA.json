@@ -1,5 +1,13 @@
 {
+  "keyword": "RADAR",
   "pt": {
-    "reelCaption": "Rodando Gemini 1.5 Flash por $5/mo — comenta RADAR!"
+    "reelCaption": "Monitore os preços e planos de TODOS os seus concorrentes sem pagar R$ 2.000/mês em ferramentas enterprise. 🚀\n\nNesse vídeo montei um Radar de Inteligência Autônomo com Firecrawl self-hosted e IA rodando numa VPS de R$ 25/mês.\n\nComente \"RADAR\" e receba no direct o starter kit com os scripts, Docker Compose e prompt de análise!",
+    "youtubeDescription": "Neste episódio construímos um Radar de Inteligência Competitiva Autônomo utilizando uma VPS de $5 dólares, Firecrawl rodando via Docker (self-hosted), motor de diff estruturado e Gemini 1.5 Flash para análise de impacto direto no Telegram.\n\n🛠️ Recursos e Links:\n- Repositório do Starter Kit no GitHub\n- Firecrawl Open Source\n- Guia passo a passo com Docker e Cron\n\nDeixe seu like e se inscreva para acompanhar a série de Agentes Autônomos de Produção!",
+    "pinnedComment": "Quer o código pronto, o docker-compose e o script do Telegram? Comente RADAR ou acesse o link na descrição para clonar o repositório completo."
+  },
+  "en": {
+    "reelCaption": "Track your competitors' pricing moves and feature drops automatically for less than $5/month. ⚡\n\nIn this episode, we build an autonomous radar powered by self-hosted Firecrawl and Gemini on a cheap VPS.\n\nComment \"RADAR\" and I'll DM you the complete Docker Compose file, Python scripts, and SKILL.md agent kit!",
+    "youtubeDescription": "In this guide, we walk through building an autonomous competitor intelligence radar on a $5/month VPS.\n\nWe deploy self-hosted Firecrawl with Docker, implement automated diff tracking on competitor pricing tiers, summarize strategic impacts with Gemini 1.5 Flash, and dispatch real-time rich alert cards to Telegram.\n\n📦 Included in this episode:\n- Step-by-step VPS setup\n- Firecrawl Docker Compose stack\n- Python diff engine & LLM extraction prompt\n- Production cron automation",
+    "pinnedComment": "Looking for the full starter kit and Docker configs? Comment RADAR below or grab the repository link from the description!"
   }
 }
