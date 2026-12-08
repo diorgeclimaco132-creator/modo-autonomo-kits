@@ -1,0 +1,13 @@
+{
+  "keyword": "PRODUTORA",
+  "pt": {
+    "reelCaption": "Criei uma produtora completa de vídeos 4K rodando 11 agentes de IA dentro de uma VPS simples de R$ 45,49/mês. 🎬🤖 Cada vídeo final custa apenas R$ 0,18 em APIs! Comente PRODUTORA para receber o SKILL.md e o guia passo a passo completo no seu direct.",
+    "youtubeDescription": "Neste vídeo de 2026, mostro a arquitetura completa de uma produtora de vídeo autônoma operando com 11 agentes de IA especializados. Usamos Claude Code na linha de comando, governança de custos com Paperclip (limitado a R$ 0,18 por render) e geração programática em Remotion sobre uma VPS Linux de R$ 45,49/mês.\n\n🔗 Repositórios de código abertos estudados:\n- melgarafael/youtube-growth: https://github.com/melgarafael/youtube-growth\n- melgarafael/DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- paperclipai/paperclip: https://github.com/paperclipai/paperclip\n- DeskLabs-OpenSource/DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- n8n-io/nod: https://github.com/n8n-io/nod\n- nightly-labs/openbot: https://github.com/nightly-labs/openbot\n\nComente PRODUTORA para acessar os arquivos do projeto!",
+    "pinnedComment": "Deixei o código-fonte e o SKILL.md configurados no repositório. Comente PRODUTORA que o bot envia o link direto com todos os arquivos prontos!"
+  },
+  "en": {
+    "reelCaption": "I built an autonomous 4K video production studio using 11 AI agents on a $7.99/mo VPS. 🎬🤖 Total cost per finished video is just $0.03! Comment PRODUTORA to get the full SKILL.md and configuration files in your DM.",
+    "youtubeDescription": "Discover how to build an autonomous 11-agent video production studio in 2026 using Claude Code CLI, Paperclip budget governance ($0.03 limit per video), and Remotion on a standard $7.99/month Linux VPS.\n\n🔗 Studied GitHub Repositories:\n- melgarafael/youtube-growth: https://github.com/melgarafael/youtube-growth\n- melgarafael/DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- paperclipai/paperclip: https://github.com/paperclipai/paperclip\n- DeskLabs-OpenSource/DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- n8n-io/nod: https://github.com/n8n-io/nod\n- nightly-labs/openbot: https://github.com/nightly-labs/openbot\n\nComment PRODUTORA to receive the starter kit directly!",
+    "pinnedComment": "All starter kit templates, SKILL.md, and scripts are ready. Comment PRODUTORA below to receive the download bundle immediately!"
+  }
+}

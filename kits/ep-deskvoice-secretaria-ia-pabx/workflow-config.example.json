@@ -1,0 +1,79 @@
+{
+  "name": "ep-deskvoice-secretaria-ia-pabx",
+  "description": "Asterisk PABX real-time Voice AI secretary with AudioSocket bridge and WhatsApp webhook handoff",
+  "triggers": [
+    {
+      "id": "trigger-sip-call",
+      "name": "Ligação Telefônica SIP",
+      "type": "sip_inbound",
+      "protocol": "SIP/RTP",
+      "config": {
+        "listenPort": 5060,
+        "channelDriver": "chan_pjsip",
+        "context": "from-trunk"
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool-audiosocket",
+      "name": "Asterisk AudioSocket",
+      "type": "audio_bridge",
+      "endpoint": "ws://localhost:8088/voice",
+      "sampleRate": 16000,
+      "format": "slin16",
+      "features": [
+        "barge-in",
+        "dtmf-passthrough",
+        "echo-cancellation"
+      ]
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-conversational-voice",
+      "name": "IA Conversacional",
+      "role": "Secretária Virtual Executiva",
+      "model": "gemini-2.5-flash-native-audio",
+      "temperature": 0.3,
+      "systemPrompt": "Você é a secretária virtual da DeskLabs. Atenda com simpatia, identifique o nome do cliente, a empresa e a dúvida principal. Ao finalizar a qualificação, chame a ferramenta de despacho WhatsApp e despeça-se educadamente.",
+      "toolsAllowed": [
+        "dispatch_whatsapp_handoff"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "output-whatsapp-webhook",
+      "name": "Webhook WhatsApp",
+      "type": "http_post",
+      "url": "https://api.deskcomm.com.br/v1/webhook/voice-lead",
+      "payloadFormat": "json",
+      "schema": {
+        "callerId": "string",
+        "callerName": "string",
+        "intent": "string",
+        "summary": "string",
+        "qualified": "boolean",
+        "timestamp": "iso8601"
+      }
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": false,
+    "maxCallDurationMinutes": 10,
+    "allowedCarrierSubnets": [
+      "200.180.0.0/16",
+      "177.12.0.0/16"
+    ],
+    "fail2banEnabled": true
+  }
+}

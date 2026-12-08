@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modo Autônomo · Central de Kits e Playbooks (@modo.autonomo_ia)</title>
+  <meta name="description" content="Playbooks interativos, prompts, arquivos SKILL.md e kits gratuitos dos episódios do canal Modo Autônomo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0907;
+      --surface: #16100d;
+      --border: rgba(255, 178, 36, 0.18);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #faf6f2;
+      --muted: #b7aca4;
+      --coral: #ff5a26;
+      --amber: #ffb224;
+      --cyan: #00d4ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 90, 38, 0.15), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(0, 212, 255, 0.1), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 34px 18px 64px; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 20px;
+    }
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      margin: 8px 0 10px;
+      background: linear-gradient(95deg, #fff 35%, var(--amber) 75%, var(--coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .sub { color: var(--muted); margin: 0 0 18px; max-width: 68ch; }
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1 1 280px;
+      background: #0a0705;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+    }
+    .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .pill.active { color: var(--amber); border-color: var(--amber); }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .hub-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .kw-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 6px;
+      color: var(--amber);
+      background: rgba(255, 178, 36, 0.12);
+      border: 1px solid var(--border);
+    }
+    .fmt-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
+    .hub-card h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.15rem;
+      margin: 0;
+    }
+    .hub-card p { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+    .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--coral), var(--amber)); color: #160c07; }
+    .btn-outline { background: #0e0907; border-color: var(--border); color: var(--text); }
+    .empty { display: none; color: var(--muted); text-align: center; padding: 32px 0; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Canal Modo Autônomo · @modo.autonomo_ia</div>
+      <h1>Central de Playbooks, Prompts & Kits</h1>
+      <p class="sub">Digite a palavra-chave de qualquer vídeo ou Reel abaixo para abrir o playbook interativo com comandos copiáveis, <code>SKILL.md</code> e o arquivo <code>.zip</code> gratuito.</p>
+      <div class="search-row">
+        <input id="hub-search" class="search-input" type="search" placeholder="Buscar por palavra-chave (ex.: PRODUTORA, DESKVOICE, FIRECRAWL)..." />
+        <div class="filter-pills">
+          <button type="button" class="pill active" data-fmt="all">Todos</button>
+          <button type="button" class="pill" data-fmt="Deep-Dive 16:9">Deep-Dive 16:9</button>
+          <button type="button" class="pill" data-fmt="Short & Reel 9:16">Shorts & Reels</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cards-grid" id="cards-grid">
+      
+      <article class="hub-card" data-format="Deep-Dive 16:9" data-search="produtora montei uma produtora com 11 agentes de ia em vps de r$ 45,49/mês (claude code + remotion + paperclip) masterclass técnica completa mostrando como orquestrar 11 agentes de inteligência artificial com paperclip, claude code no terminal headless e renderização programática em remotion dentro de uma vps simples de r$ 45,49/mês. adeus premiere travando: cada vídeo finalizado custa menos de r$ 0,20 em tokens e renderiza em 4 minutos. ep-youtube-growth-produtora-remotion">
+        <div class="card-top">
+          <span class="kw-badge">PALAVRA-CHAVE: PRODUTORA</span>
+          <span class="fmt-pill">Deep-Dive 16:9</span>
+        </div>
+        <h2>Montei uma Produtora com 11 Agentes de IA em VPS de R$ 45,49/mês (Claude Code + Remotion + Paperclip)</h2>
+        <p>Masterclass técnica completa mostrando como orquestrar 11 agentes de inteligência artificial com Paperclip, Claude Code no terminal headless e renderização programática em Remotion dentro de</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-youtube-growth-produtora-remotion/">Abrir Playbook Interativo →</a>
+          <a class="btn btn-outline" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-youtube-growth-produtora-remotion/ep-youtube-growth-produtora-remotion-kit.zip" download>⬇ Baixar Kit (.zip)</a>
+          <a class="btn btn-outline" href="https://youtu.be/Y5DmR6dJ4eo" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        </div>
+      </article>
+
+      <article class="hub-card" data-format="Short &amp; Reel 9:16" data-search="deskvoice pabx asterisk com ia de voz em tempo real por r$ 0,08 o minuto como rodar uma secretária virtual autônoma com asterisk e ia conversacional no seu servidor que atende ligações telefônicas e envia orçamentos no whatsapp gastando r$ 0,08 por minuto. ep-deskvoice-secretaria-ia-pabx">
+        <div class="card-top">
+          <span class="kw-badge">PALAVRA-CHAVE: DESKVOICE</span>
+          <span class="fmt-pill">Short &amp; Reel 9:16</span>
+        </div>
+        <h2>PABX Asterisk com IA de Voz em Tempo Real por R$ 0,08 o Minuto</h2>
+        <p>Como rodar uma secretária virtual autônoma com Asterisk e IA conversacional no seu servidor que atende ligações telefônicas e envia orçamentos no WhatsApp gastando R$ 0,08 por minuto.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-deskvoice-secretaria-ia-pabx/">Abrir Playbook Interativo →</a>
+          <a class="btn btn-outline" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-deskvoice-secretaria-ia-pabx/ep-deskvoice-secretaria-ia-pabx-kit.zip" download>⬇ Baixar Kit (.zip)</a>
+          <a class="btn btn-outline" href="https://youtu.be/7pl0KFlNgK4" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        </div>
+      </article>
+
+      <article class="hub-card" data-format="Deep-Dive 16:9" data-search="radar crie um radar de concorrência autônomo por r$ 25/mês como rodar o firecrawl num vps baratinho e extrair mudanças de preço, features e copy dos seus concorrentes no piloto automático. ep-03-firecrawl-deep-radar">
+        <div class="card-top">
+          <span class="kw-badge">PALAVRA-CHAVE: RADAR</span>
+          <span class="fmt-pill">Deep-Dive 16:9</span>
+        </div>
+        <h2>Crie um Radar de Concorrência Autônomo por R$ 25/mês</h2>
+        <p>Como rodar o Firecrawl num VPS baratinho e extrair mudanças de preço, features e copy dos seus concorrentes no piloto automático.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-03-firecrawl-deep-radar/">Abrir Playbook Interativo →</a>
+          <a class="btn btn-outline" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-03-firecrawl-deep-radar/ep-03-firecrawl-deep-radar-kit.zip" download>⬇ Baixar Kit (.zip)</a>
+          <a class="btn btn-outline" href="https://youtu.be/S4tZ3N9LdpY" target="_blank" rel="noopener noreferrer">▶ YouTube</a>
+        </div>
+      </article>
+    </section>
+    <p class="empty" id="hub-empty">Nenhum kit encontrado para essa busca. Limpe o filtro para ver todos os episódios.</p>
+  </main>
+
+  <script>
+    (function () {
+      var searchEl = document.getElementById('hub-search');
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.hub-card'));
+      var emptyEl = document.getElementById('hub-empty');
+      var activeFmt = 'all';
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var q = params.get('q');
+        if (q && searchEl) searchEl.value = q;
+      } catch (e) {}
+
+      function applyFilter() {
+        var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+        var visible = 0;
+        cards.forEach(function (card) {
+          var fmtOk = activeFmt === 'all' || card.getAttribute('data-format') === activeFmt;
+          var txt = card.getAttribute('data-search') || '';
+          var queryOk = !query || txt.indexOf(query) !== -1;
+          var show = fmtOk && queryOk;
+          card.style.display = show ? 'flex' : 'none';
+          if (show) visible += 1;
+        });
+        if (emptyEl) emptyEl.style.display = visible === 0 ? 'block' : 'none';
+      }
+
+      if (searchEl) searchEl.addEventListener('input', applyFilter);
+      document.querySelectorAll('.pill').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFmt = btn.getAttribute('data-fmt') || 'all';
+          document.querySelectorAll('.pill').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          applyFilter();
+        });
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

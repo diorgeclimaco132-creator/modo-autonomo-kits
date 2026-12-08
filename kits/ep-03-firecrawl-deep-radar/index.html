@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Crie um Radar de Concorrência Autônomo por R$ 25/mês · Kit Modo Autônomo</title>
+  <meta name="description" content="Como rodar o Firecrawl num VPS baratinho e extrair mudanças de preço, features e copy dos seus concorrentes no piloto automático." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0907;
+      --surface: #16100d;
+      --surface-2: #1f1612;
+      --border: rgba(255, 178, 36, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #faf6f2;
+      --muted: #b7aca4;
+      --coral: #ff5a26;
+      --amber: #ffb224;
+      --cyan: #00d4ff;
+      --ok-bg: rgba(16, 185, 129, 0.1);
+      --ok-bd: rgba(16, 185, 129, 0.35);
+      --err-bg: rgba(239, 68, 68, 0.1);
+      --err-bd: rgba(239, 68, 68, 0.35);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-bd: rgba(245, 158, 11, 0.4);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 90, 38, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(0, 212, 255, 0.1), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(14, 9, 7, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      box-shadow: 0 0 14px rgba(255, 90, 38, 0.7);
+    }
+    .top-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .top-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    .hero {
+      background: linear-gradient(180deg, rgba(31, 22, 18, 0.9), rgba(22, 16, 13, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      background: linear-gradient(95deg, #ffffff 30%, var(--amber) 72%, var(--coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 0 20px;
+      max-width: 72ch;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: rgba(14, 9, 7, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .metric-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.04rem;
+      color: var(--amber);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      color: #160c07;
+    }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(22, 16, 13, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .field input {
+      width: 100%;
+      background: #0e0907;
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .provider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .provider-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: #0e0907;
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: rgba(255, 178, 36, 0.1);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--amber);
+    }
+    .progress-track {
+      width: 130px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      transition: width 0.25s ease;
+    }
+    .privacy-note {
+      margin: 8px 0 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .section-head {
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.38rem;
+      margin: 0;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+    .step-card.is-done {
+      border-color: var(--ok-bd);
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .step-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-part {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .step-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 178, 36, 0.12);
+      color: var(--amber);
+      border: 1px solid var(--border);
+    }
+    .step-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .step-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      margin: 0 0 8px;
+      font-size: 1.14rem;
+    }
+    .step-summary {
+      margin: 0 0 12px;
+      color: #e6ded8;
+      white-space: pre-line;
+      font-size: 0.94rem;
+    }
+    .code-box {
+      background: #0a0705;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .code-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .btn-copy {
+      background: var(--surface-2);
+      color: var(--amber);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #f8f2ec;
+    }
+    .callout {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border: 1px solid transparent;
+    }
+    .callout-ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .callout-err { background: var(--err-bg); border-color: var(--err-bd); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--surface-2);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .repo-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text);
+    }
+    .repo-card:hover { border-color: var(--cyan); text-decoration: none; }
+    .repo-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .repo-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    footer {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits">
+        <span class="brand-dot"></span>
+        <span>MODO AUTÔNOMO · KITS</span>
+      </a>
+      <div class="top-links">
+        <span class="top-pill">PALAVRA-CHAVE: RADAR</span>
+        <a class="top-pill" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits">Todos os Kits</a>
+        <a class="top-pill" href="https://www.instagram.com/modo.autonomo_ia/" target="_blank" rel="noopener noreferrer">@modo.autonomo_ia</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Material do Episódio · Deep-Dive 16:9 · 2026</span>
+      <h1>Crie um Radar de Concorrência Autônomo por R$ 25/mês</h1>
+      <p class="hero-sub">Como rodar o Firecrawl num VPS baratinho e extrair mudanças de preço, features e copy dos seus concorrentes no piloto automático.</p>
+      <div class="metrics-grid">
+        
+      <div class="metric-card">
+        <span class="metric-label">Tempo de Setup</span>
+        <strong class="metric-value">~25 MIN</strong>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Infra Recomendada</span>
+        <strong class="metric-value">VPS Linux / Node 22+</strong>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Custo Base Estimado</span>
+        <strong class="metric-value">R$ 25/mês</strong>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Trilha Completa</span>
+        <strong class="metric-value">6 PASSOS</strong>
+      </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./ep-03-firecrawl-deep-radar-kit.zip" download>⬇ Baixar Kit Completo (.zip)</a>
+        <a class="btn btn-outline" href="https://youtu.be/S4tZ3N9LdpY" target="_blank" rel="noopener noreferrer">▶ Assistir Vídeo Completo no YouTube</a>
+        <a class="btn btn-outline" href="https://youtu.be/BzkOf5gwS4Q" target="_blank" rel="noopener noreferrer">⚡ Ver Short / Reel</a>
+        <a class="btn btn-outline" href="https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-03-firecrawl-deep-radar" target="_blank" rel="noopener noreferrer">⌘ Arquivos no GitHub</a>
+      </div>
+    </section>
+
+    <section class="sticky-bar" aria-label="Personalizar comandos">
+      <div class="config-grid">
+        <div class="field">
+          <label for="cfg-project">Nome do seu projeto</label>
+          <input id="cfg-project" type="text" value="Meu Projeto IA" />
+        </div>
+        <div class="field">
+          <label for="cfg-ip">IP ou domínio da VPS</label>
+          <input id="cfg-ip" type="text" value="203.0.113.10" />
+        </div>
+        <div class="field">
+          <label for="cfg-ssh">Porta SSH</label>
+          <input id="cfg-ssh" type="text" value="22" />
+        </div>
+      </div>
+      <div class="provider-row">
+        <div class="provider-pills" role="group" aria-label="Provedor de IA">
+          <button type="button" class="pill-btn active" data-provider="gemini">Google Gemini</button>
+          <button type="button" class="pill-btn" data-provider="anthropic">Claude / Anthropic</button>
+          <button type="button" class="pill-btn" data-provider="openai">OpenAI</button>
+          <button type="button" class="pill-btn" data-provider="openrouter">OpenRouter</button>
+        </div>
+        <div class="progress-wrap">
+          <span id="progress-label">0 de 6 passos</span>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+      <p class="privacy-note">Os campos acima atualizam os comandos apenas no seu navegador (sem enviar dados nem coletar chaves de API).</p>
+    </section>
+
+    <section aria-label="Passo a passo interativo">
+      <div class="section-head">
+        <span class="eyebrow">PLAYBOOK GUIADO</span>
+        <h2>Passo a Passo para Rodar na Prática</h2>
+      </div>
+      
+      <article class="step-card" data-step-id="step-1">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 1 — Ambiente &amp; Credenciais</span>
+            <span class="step-badge">PASSO 01</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-1" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>Visão Geral e Setup Inicial</h3>
+        <p class="step-summary js-tpl"># Radar de Concorrência Autônomo por R$ 25/mês (R$ 29 VPS)
+
+Monitore páginas de preços e lançamentos dos seus concorrentes sem pagar assinaturas corporativas de R$ 2.000/mês. Este guia ensina como rodar uma stack moderna com **Firecrawl self-hosted**, detecção estruturada de diffs e sintetização com Gemini no Telegram.
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">$ git clone https://github.com/mendableai/firecrawl.git
+$ cd firecrawl &amp;&amp; docker compose up -d
+✓ Starting redis-cache ... done</code></pre>
+        </div>
+        <div class="callout callout-ok"><strong>VOCÊ DEVE VER:</strong> <span class="js-tpl">Estrutura do projeto {{PROJETO}} pronta e pasta .claude/skills/ep-03-firecrawl-deep-radar/ criada sem erros.</span></div>
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-2">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 1 — Ambiente &amp; Credenciais</span>
+            <span class="step-badge">PASSO 02</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-2" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>1. Estimativa Real de Custos</h3>
+        <p class="step-summary js-tpl">| Recurso | Serviço Recomendado | Custo Mensal |
+| :--- | :--- | :--- |
+| **VPS (2 vCPU, 4GB RAM)** | Hetzner Cloud (CX22) ou DigitalOcean Basic | ~R$ 26 a R$ 29 (~R$ 25,00) |
+| **Scraper Engine** | Firecrawl Open Source (Docker) | R$ 0,00 (Self-hosted) |
+| **Modelo de Síntese** | Google Gemini 3.8 Flash | Grátis (Tier gratuito: 15 RPM) |
+| **Mensageria** | Telegram Bot API | R$ 0,00 Gratuito |
+| **Total** | | **~R$ 25,00/mês** |
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">✓ Starting playwright-pool (headless) ... done
+✓ API worker ready on localhost:3002
+$ curl -X POST localhost:3002/v1/scrape -d &#39;{&quot;url&quot;:&quot;rival.com/pricing&quot;}&#39;</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-3">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 2 — Instalação do Fluxo</span>
+            <span class="step-badge">PASSO 03</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-3" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>2. Preparação do Servidor (VPS Ubuntu 22.04 LTS)</h3>
+        <p class="step-summary js-tpl">Conecte na sua máquina e instale o Docker + Docker Compose:
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y curl git python3-pip
+
+# Instalação oficial do Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+newgrp docker</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-4">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 2 — Instalação do Fluxo</span>
+            <span class="step-badge">PASSO 04</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-4" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>3. Subindo o Firecrawl Self-Hosted</h3>
+        <p class="step-summary js-tpl">O Firecrawl elimina dores de cabeça com headless browsers, contornando bloqueios e entregando Markdown puro.
+
+Valide se a API local está respondendo na porta `3002`:
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">git clone https://github.com/mendableai/firecrawl.git
+cd firecrawl
+
+# Inicia os contêineres: API worker, Playwright headless pool e Redis
+docker compose up -d
+
+curl -X POST http://localhost:3002/v1/scrape \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;url&quot;:&quot;https://example.com&quot;}&#39;</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-5">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 3 — Execução &amp; Segurança</span>
+            <span class="step-badge">PASSO 05</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-5" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>4. Configurando o Script do Radar e Automação</h3>
+        <p class="step-summary js-tpl">Crie um diretório de trabalho no seu servidor:
+
+Crie o arquivo `.env` com suas credenciais:
+
+Crie o orquestrador `run_radar.py`:
+
+json&quot;).removesuffix(&quot;```&quot;)
+analysis = json.loads(clean_json)
+
+# 4. Telegram Notification
+if analysis.get(&quot;relevante&quot;) and analysis.get(&quot;impacto&quot;, 0) &gt;= 5:
+    detalhes_str = &quot;\n&quot;.join([f&quot;• {d}&quot; for d in analysis[&#39;detalhes&#39;]])
+    card = (
+        f&quot;🚨 *RADAR ATIVADO: {analysis[&#39;titulo&#39;]}*\n\n&quot;
+        f&quot;*Impacto:* {analysis[&#39;impacto&#39;]}/10\n\n&quot;
+        f&quot;*Alterações:*\n{detalhes_str}\n\n&quot;
+        f&quot;🎯 *Sugestão de Contra-Ataque:*\n_{analysis[&#39;acao&#39;]}_&quot;
+    )
+    requests.post(
+        f&quot;https://api.telegram.org/bot{os.environ[&#39;TELEGRAM_BOT_TOKEN&#39;]}/sendMessage&quot;,
+        json={&quot;chat_id&quot;: os.environ[&quot;TELEGRAM_CHAT_ID&quot;], &quot;text&quot;: card, &quot;parse_mode&quot;: &quot;Markdown&quot;}
+    )
+    print(&quot;Alerta enviado com sucesso!&quot;)
+
+bash
+crontab -e
+
+cron
+0 3 * * * cd /home/ubuntu/radar &amp;&amp; /usr/bin/python3 run_radar.py &gt;&gt; logs/radar.log 2&gt;&amp;1
+```
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">mkdir -p ~/radar/{data,logs}
+cd ~/radar
+pip3 install requests google-generativeai
+
+cat &lt;&lt; &#39;EOF&#39; &gt; .env
+FIRECRAWL_API_URL=&quot;http://localhost:3002&quot;
+GEMINI_API_KEY=&quot;SUA_CHAVE_GEMINI_AQUI&quot;
+TELEGRAM_BOT_TOKEN=&quot;SEU_BOT_TOKEN_AQUI&quot;
+TELEGRAM_CHAT_ID=&quot;SEU_CHAT_ID_AQUI&quot;
+TARGET_URL=&quot;https://competitor.io/pricing&quot;
+EOF
+
+import os, json, difflib, requests
+import google.generativeai as genai
+
+TARGET_URL = os.getenv(&quot;TARGET_URL&quot;, &quot;https://competitor.io/pricing&quot;)
+FIRECRAWL_URL = os.getenv(&quot;FIRECRAWL_API_URL&quot;, &quot;http://localhost:3002&quot;)
+SNAPSHOT_PATH = &quot;data/latest_snapshot.md&quot;
+
+# 1. Scrape
+res = requests.post(f&quot;{FIRECRAWL_URL}/v1/scrape&quot;, json={
+    &quot;url&quot;: TARGET_URL,
+    &quot;pageOptions&quot;: {&quot;onlyMainContent&quot;: True}
+})
+current_md = res.json().get(&quot;data&quot;, {}).get(&quot;markdown&quot;, &quot;&quot;)
+
+if not current_md:
+    print(&quot;Falha no scrape ou conteúdo vazio.&quot;)
+    exit(1)
+
+# 2. Diff
+previous_md = open(SNAPSHOT_PATH).read() if os.path.exists(SNAPSHOT_PATH) else &quot;&quot;
+if current_md == previous_md:
+    print(&quot;Nenhuma alteração detectada.&quot;)
+    exit(0)
+
+diff = &quot;\n&quot;.join(difflib.unified_diff(previous_md.splitlines(), current_md.splitlines()))
+with open(SNAPSHOT_PATH, &quot;w&quot;) as f:
+    f.write(current_md)
+
+# 3. LLM Analysis
+genai.configure(api_key=os.environ[&quot;GEMINI_API_KEY&quot;])
+model = genai.GenerativeModel(&quot;gemini-1.5-flash&quot;)
+
+prompt = f&quot;&quot;&quot;
+Analise o diff abaixo de uma página de preços de concorrente:
+{diff}
+
+Responda APENAS em JSON no formato:
+{{
+  &quot;relevante&quot;: true,
+  &quot;impacto&quot;: 8,
+  &quot;titulo&quot;: &quot;Mudança no plano Pro&quot;,
+  &quot;detalhes&quot;: [&quot;Preço subiu de R$ 168 para R$ 226&quot;, &quot;Limite de requisições reduzido&quot;],
+  &quot;acao&quot;: &quot;Avaliar campanha destacando nosso valor mais acessível.&quot;
+}}
+&quot;&quot;&quot;
+
+llm_resp = model.generate_content(prompt)
+clean_json = llm_resp.text.strip().removeprefix(&quot;
+
+---
+
+## 5. Agendando a Execução Diária via Cron
+
+Execute o radar todo dia às 03:00 da manhã (horário com menor tráfego e taxa de bloqueio):
+
+Adicione a seguinte linha:</code></pre>
+        </div>
+        
+        <div class="callout callout-err"><strong>SE DER ERRO / ARMADILHA:</strong> <span class="js-tpl">Nunca cole chaves reais de API nos prompts ou envie arquivos .env para repositórios públicos.</span></div>
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-6">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 3 — Execução &amp; Segurança</span>
+            <span class="step-badge">PASSO 06</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-6" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>6. Boas Práticas de Produção</h3>
+        <p class="step-summary js-tpl">- **Prevenção de Falsos Positivos**: Firecrawl `onlyMainContent: true` isola timestamps de rodapés e cookies dinâmicos.
+- **Rate Limiting e Respeito aos Servidores**: Agende no mínimo 24h entre cada varredura por domínio para evitar flags em WAFs.
+- **Segurança**: Nunca exponha a porta `3002` do Firecrawl publicamente no Firewall (`ufw deny 3002`).</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">[03:00:12] INFO: Scraped https://competitor.io/pricing (HTTP 200)
+[03:00:13] DIFF: Detected changes in DOM block #pricing-grid
+[03:00:14] LLM: Schema matched with Pydantic model &#39;PricingDelta&#39;</code></pre>
+        </div>
+        
+        
+        
+      </article>
+    </section>
+
+    <section aria-label="Prompts e Arquivos do Kit">
+      <div class="section-head">
+        <span class="eyebrow">PRONTO PARA COPIAR E COLAR</span>
+        <h2>SKILL.md, Guia Completo & Config Segura</h2>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="skill">SKILL.md (Agente)</button>
+        <button type="button" class="tab-btn" data-tab="guide">GUIA-PRATICO-PT.md</button>
+        <button type="button" class="tab-btn" data-tab="config">workflow-config.example.json</button>
+      </div>
+      <div class="tab-panel active" data-panel="skill">
+        <div class="code-box">
+          <div class="code-top">
+            <span>SKILL.md</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar SKILL.md</button>
+          </div>
+          <pre><code>---
+name: competitor-intelligence-radar
+description: Autonomous competitor radar that scrapes competitor pricing pages via self-hosted Firecrawl, computes structured DOM/markdown diffs, evaluates business impact via LLM, and sends rich alerts to Telegram.
+---
+
+# Competitor Intelligence Radar (Firecrawl + LLM)
+
+This skill enables an autonomous agent to monitor competitor pricing and product changes on a schedule, isolate high-signal diffs, summarize strategic moves, and dispatch instant Telegram alerts.
+
+## Prerequisites &amp; Environment
+
+Ensure the following environment variables are set in your execution environment:
+
+```bash
+export FIRECRAWL_API_URL=&quot;http://localhost:3002&quot;
+export GEMINI_API_KEY=&quot;env:GEMINI_API_KEY&quot;
+export TELEGRAM_BOT_TOKEN=&quot;env:TELEGRAM_BOT_TOKEN&quot;
+export TELEGRAM_CHAT_ID=&quot;env:TELEGRAM_CHAT_ID&quot;
+export RADAR_STORAGE_DIR=&quot;./data/radar_snapshots&quot;
+```
+
+## Execution Workflow
+
+### Step 1: Scrape Competitor Target via Firecrawl
+Invoke the local self-hosted Firecrawl instance to render JavaScript and return sanitized Markdown.
+
+```bash
+curl -s -X POST &quot;${FIRECRAWL_API_URL}/v1/scrape&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{
+    &quot;url&quot;: &quot;https://competitor.io/pricing&quot;,
+    &quot;pageOptions&quot;: {
+      &quot;onlyMainContent&quot;: true,
+      &quot;waitFor&quot;: 3000
+    }
+  }&#39; &gt; /tmp/current_scrape.json
+```
+
+### Step 2: Compute Structural Diff
+Compare the newly acquired markdown content against the previous run snapshot stored in `$RADAR_STORAGE_DIR/competitor_pricing_latest.md`.
+
+```python
+import os, json, difflib
+
+snapshot_file = &quot;data/radar_snapshots/competitor_pricing_latest.md&quot;
+os.makedirs(&quot;data/radar_snapshots&quot;, exist_ok=True)
+
+with open(&quot;/tmp/current_scrape.json&quot;) as f:
+    data = json.load(f)
+
+current_md = data.get(&quot;data&quot;, {}).get(&quot;markdown&quot;, &quot;&quot;)
+
+previous_md = &quot;&quot;
+if os.path.exists(snapshot_file):
+    with open(snapshot_file, &quot;r&quot;) as f:
+        previous_md = f.read()
+
+diff = list(difflib.unified_diff(
+    previous_md.splitlines(keepends=True),
+    current_md.splitlines(keepends=True),
+    fromfile=&quot;previous&quot;,
+    tofile=&quot;current&quot;,
+    n=3
+))
+
+if diff:
+    with open(&quot;/tmp/diff_detected.patch&quot;, &quot;w&quot;) as f:
+        f.writelines(diff)
+    with open(snapshot_file, &quot;w&quot;) as f:
+        f.write(current_md)
+    print(&quot;DIFF_FOUND&quot;)
+else:
+    print(&quot;NO_DIFF&quot;)
+```
+
+### Step 3: LLM Strategic Impact Analysis
+If `DIFF_FOUND` is triggered, process `/tmp/diff_detected.patch` using Gemini with structured JSON output.
+
+```bash
+python3 -c &#39;
+import os, json, google.generativeai as genai
+
+genai.configure(api_key=os.environ[&quot;GEMINI_API_KEY&quot;])
+model = genai.GenerativeModel(&quot;gemini-1.5-flash&quot;)
+
+with open(&quot;/tmp/diff_detected.patch&quot;) as f:
+    diff_text = f.read()
+
+prompt = f&quot;&quot;&quot;
+Analyze the following markdown diff from a competitor pricing page.
+Extract concrete business changes (pricing shifts, new tiers, limits removed).
+Rate business impact from 1-10.
+
+Diff:
+{diff_text}
+
+Respond ONLY with JSON:
+{{
+  &quot;hasStrategicImpact&quot;: boolean,
+  &quot;impactScore&quot;: int,
+  &quot;headline&quot;: &quot;string&quot;,
+  &quot;keyChanges&quot;: [&quot;item 1&quot;, &quot;item 2&quot;],
+  &quot;counterAction&quot;: &quot;recommended strategic move&quot;
+}}
+&quot;&quot;&quot;
+
+res = model.generate_content(prompt)
+with open(&quot;/tmp/llm_analysis.json&quot;, &quot;w&quot;) as out:
+    out.write(res.text.strip().removeprefix(&quot;```json&quot;).removesuffix(&quot;```&quot;))
+&#39;
+```
+
+### Step 4: Dispatch Telegram Alert
+If `hasStrategicImpact` is `true` and `impactScore &gt;= 5`, build and send a formatted markdown message.
+
+```bash
+python3 -c &#39;
+import os, json, requests
+
+with open(&quot;/tmp/llm_analysis.json&quot;) as f:
+    analysis = json.load(f)
+
+if analysis.get(&quot;hasStrategicImpact&quot;) and analysis.get(&quot;impactScore&quot;, 0) &gt;= 5:
+    token = os.environ[&quot;TELEGRAM_BOT_TOKEN&quot;]
+    chat_id = os.environ[&quot;TELEGRAM_CHAT_ID&quot;]
+    
+    bullets = &quot;\n&quot;.join([f&quot;• {k}&quot; for k in analysis.get(&quot;keyChanges&quot;, [])])
+    msg = (
+        f&quot;🚨 *RADAR CONCORRÊNCIA: {analysis.get(\&quot;headline\&quot;)}*\n\n&quot;
+        f&quot;*Score de Impacto:* {analysis.get(\&quot;impactScore\&quot;)}/10\n\n&quot;
+        f&quot;*Mudanças Detectadas:*\n{bullets}\n\n&quot;
+        f&quot;💡 *Ação Recomendada:*\n_{analysis.get(\&quot;counterAction\&quot;)}_&quot;
+    )
+    
+    requests.post(
+        f&quot;https://api.telegram.org/bot{token}/sendMessage&quot;,
+        json={&quot;chat_id&quot;: chat_id, &quot;text&quot;: msg, &quot;parse_mode&quot;: &quot;Markdown&quot;}
+    )
+&#39;
+```</code></pre>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="guide">
+        <div class="code-box">
+          <div class="code-top">
+            <span>GUIA-PRATICO-PT.md</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar Guia</button>
+          </div>
+          <pre><code># Radar de Concorrência Autônomo por R$ 25/mês (R$ 29 VPS)
+
+Monitore páginas de preços e lançamentos dos seus concorrentes sem pagar assinaturas corporativas de R$ 2.000/mês. Este guia ensina como rodar uma stack moderna com **Firecrawl self-hosted**, detecção estruturada de diffs e sintetização com Gemini no Telegram.
+
+---
+
+## 1. Estimativa Real de Custos
+
+| Recurso | Serviço Recomendado | Custo Mensal |
+| :--- | :--- | :--- |
+| **VPS (2 vCPU, 4GB RAM)** | Hetzner Cloud (CX22) ou DigitalOcean Basic | ~R$ 26 a R$ 29 (~R$ 25,00) |
+| **Scraper Engine** | Firecrawl Open Source (Docker) | R$ 0,00 (Self-hosted) |
+| **Modelo de Síntese** | Google Gemini 3.8 Flash | Grátis (Tier gratuito: 15 RPM) |
+| **Mensageria** | Telegram Bot API | R$ 0,00 Gratuito |
+| **Total** | | **~R$ 25,00/mês** |
+
+---
+
+## 2. Preparação do Servidor (VPS Ubuntu 22.04 LTS)
+
+Conecte na sua máquina e instale o Docker + Docker Compose:
+
+```bash
+sudo apt update &amp;&amp; sudo apt upgrade -y
+sudo apt install -y curl git python3-pip
+
+# Instalação oficial do Docker
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+---
+
+## 3. Subindo o Firecrawl Self-Hosted
+
+O Firecrawl elimina dores de cabeça com headless browsers, contornando bloqueios e entregando Markdown puro.
+
+```bash
+git clone https://github.com/mendableai/firecrawl.git
+cd firecrawl
+
+# Inicia os contêineres: API worker, Playwright headless pool e Redis
+docker compose up -d
+```
+
+Valide se a API local está respondendo na porta `3002`:
+
+```bash
+curl -X POST http://localhost:3002/v1/scrape \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#39;{&quot;url&quot;:&quot;https://example.com&quot;}&#39;
+```
+
+---
+
+## 4. Configurando o Script do Radar e Automação
+
+Crie um diretório de trabalho no seu servidor:
+
+```bash
+mkdir -p ~/radar/{data,logs}
+cd ~/radar
+pip3 install requests google-generativeai
+```
+
+Crie o arquivo `.env` com suas credenciais:
+
+```bash
+cat &lt;&lt; &#39;EOF&#39; &gt; .env
+FIRECRAWL_API_URL=&quot;http://localhost:3002&quot;
+GEMINI_API_KEY=&quot;SUA_CHAVE_GEMINI_AQUI&quot;
+TELEGRAM_BOT_TOKEN=&quot;SEU_BOT_TOKEN_AQUI&quot;
+TELEGRAM_CHAT_ID=&quot;SEU_CHAT_ID_AQUI&quot;
+TARGET_URL=&quot;https://competitor.io/pricing&quot;
+EOF
+```
+
+Crie o orquestrador `run_radar.py`:
+
+```python
+import os, json, difflib, requests
+import google.generativeai as genai
+
+TARGET_URL = os.getenv(&quot;TARGET_URL&quot;, &quot;https://competitor.io/pricing&quot;)
+FIRECRAWL_URL = os.getenv(&quot;FIRECRAWL_API_URL&quot;, &quot;http://localhost:3002&quot;)
+SNAPSHOT_PATH = &quot;data/latest_snapshot.md&quot;
+
+# 1. Scrape
+res = requests.post(f&quot;{FIRECRAWL_URL}/v1/scrape&quot;, json={
+    &quot;url&quot;: TARGET_URL,
+    &quot;pageOptions&quot;: {&quot;onlyMainContent&quot;: True}
+})
+current_md = res.json().get(&quot;data&quot;, {}).get(&quot;markdown&quot;, &quot;&quot;)
+
+if not current_md:
+    print(&quot;Falha no scrape ou conteúdo vazio.&quot;)
+    exit(1)
+
+# 2. Diff
+previous_md = open(SNAPSHOT_PATH).read() if os.path.exists(SNAPSHOT_PATH) else &quot;&quot;
+if current_md == previous_md:
+    print(&quot;Nenhuma alteração detectada.&quot;)
+    exit(0)
+
+diff = &quot;\n&quot;.join(difflib.unified_diff(previous_md.splitlines(), current_md.splitlines()))
+with open(SNAPSHOT_PATH, &quot;w&quot;) as f:
+    f.write(current_md)
+
+# 3. LLM Analysis
+genai.configure(api_key=os.environ[&quot;GEMINI_API_KEY&quot;])
+model = genai.GenerativeModel(&quot;gemini-1.5-flash&quot;)
+
+prompt = f&quot;&quot;&quot;
+Analise o diff abaixo de uma página de preços de concorrente:
+{diff}
+
+Responda APENAS em JSON no formato:
+{{
+  &quot;relevante&quot;: true,
+  &quot;impacto&quot;: 8,
+  &quot;titulo&quot;: &quot;Mudança no plano Pro&quot;,
+  &quot;detalhes&quot;: [&quot;Preço subiu de R$ 168 para R$ 226&quot;, &quot;Limite de requisições reduzido&quot;],
+  &quot;acao&quot;: &quot;Avaliar campanha destacando nosso valor mais acessível.&quot;
+}}
+&quot;&quot;&quot;
+
+llm_resp = model.generate_content(prompt)
+clean_json = llm_resp.text.strip().removeprefix(&quot;```json&quot;).removesuffix(&quot;```&quot;)
+analysis = json.loads(clean_json)
+
+# 4. Telegram Notification
+if analysis.get(&quot;relevante&quot;) and analysis.get(&quot;impacto&quot;, 0) &gt;= 5:
+    detalhes_str = &quot;\n&quot;.join([f&quot;• {d}&quot; for d in analysis[&#39;detalhes&#39;]])
+    card = (
+        f&quot;🚨 *RADAR ATIVADO: {analysis[&#39;titulo&#39;]}*\n\n&quot;
+        f&quot;*Impacto:* {analysis[&#39;impacto&#39;]}/10\n\n&quot;
+        f&quot;*Alterações:*\n{detalhes_str}\n\n&quot;
+        f&quot;🎯 *Sugestão de Contra-Ataque:*\n_{analysis[&#39;acao&#39;]}_&quot;
+    )
+    requests.post(
+        f&quot;https://api.telegram.org/bot{os.environ[&#39;TELEGRAM_BOT_TOKEN&#39;]}/sendMessage&quot;,
+        json={&quot;chat_id&quot;: os.environ[&quot;TELEGRAM_CHAT_ID&quot;], &quot;text&quot;: card, &quot;parse_mode&quot;: &quot;Markdown&quot;}
+    )
+    print(&quot;Alerta enviado com sucesso!&quot;)
+```
+
+---
+
+## 5. Agendando a Execução Diária via Cron
+
+Execute o radar todo dia às 03:00 da manhã (horário com menor tráfego e taxa de bloqueio):
+
+```bash
+crontab -e
+```
+
+Adicione a seguinte linha:
+
+```cron
+0 3 * * * cd /home/ubuntu/radar &amp;&amp; /usr/bin/python3 run_radar.py &gt;&gt; logs/radar.log 2&gt;&amp;1
+```
+
+---
+
+## 6. Boas Práticas de Produção
+- **Prevenção de Falsos Positivos**: Firecrawl `onlyMainContent: true` isola timestamps de rodapés e cookies dinâmicos.
+- **Rate Limiting e Respeito aos Servidores**: Agende no mínimo 24h entre cada varredura por domínio para evitar flags em WAFs.
+- **Segurança**: Nunca exponha a porta `3002` do Firecrawl publicamente no Firewall (`ufw deny 3002`).</code></pre>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="config">
+        <div class="code-box">
+          <div class="code-top">
+            <span>workflow-config.example.json</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar JSON</button>
+          </div>
+          <pre><code>{
+  &quot;name&quot;: &quot;ep-03-firecrawl-deep-radar&quot;,
+  &quot;triggers&quot;: [
+    {
+      &quot;id&quot;: &quot;trigger-daily-cron&quot;,
+      &quot;type&quot;: &quot;cron&quot;,
+      &quot;schedule&quot;: &quot;0 3 * * *&quot;,
+      &quot;timezone&quot;: &quot;America/Sao_Paulo&quot;,
+      &quot;description&quot;: &quot;Daily trigger at 03:00 AM to minimize block rates&quot;
+    },
+    {
+      &quot;id&quot;: &quot;trigger-diff-detected&quot;,
+      &quot;type&quot;: &quot;event&quot;,
+      &quot;event&quot;: &quot;DOM_MODIFIED_EVENT&quot;,
+      &quot;condition&quot;: &quot;diff.lines_changed &gt; 0&quot;
+    }
+  ],
+  &quot;agents&quot;: [
+    {
+      &quot;id&quot;: &quot;agent-crawler-executor&quot;,
+      &quot;role&quot;: &quot;Firecrawl Scraper Tool&quot;,
+      &quot;endpoint&quot;: &quot;http://localhost:3002/v1/scrape&quot;,
+      &quot;parameters&quot;: {
+        &quot;onlyMainContent&quot;: true,
+        &quot;waitFor&quot;: 3000
+      }
+    },
+    {
+      &quot;id&quot;: &quot;agent-diff-engine&quot;,
+      &quot;role&quot;: &quot;Diff &amp; Change Isolation Engine&quot;,
+      &quot;method&quot;: &quot;unified_diff&quot;,
+      &quot;output&quot;: &quot;structured_patch&quot;
+    },
+    {
+      &quot;id&quot;: &quot;agent-llm-strategist&quot;,
+      &quot;role&quot;: &quot;Strategic AI Synthesizer&quot;,
+      &quot;model&quot;: &quot;gemini-1.5-flash&quot;,
+      &quot;temperature&quot;: 0.1,
+      &quot;schema&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {
+          &quot;hasStrategicImpact&quot;: {
+            &quot;type&quot;: &quot;boolean&quot;
+          },
+          &quot;impactScore&quot;: {
+            &quot;type&quot;: &quot;integer&quot;,
+            &quot;minimum&quot;: 1,
+            &quot;maximum&quot;: 10
+          },
+          &quot;headline&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          },
+          &quot;keyChanges&quot;: {
+            &quot;type&quot;: &quot;array&quot;,
+            &quot;items&quot;: {
+              &quot;type&quot;: &quot;string&quot;
+            }
+          },
+          &quot;counterAction&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        },
+        &quot;required&quot;: [
+          &quot;hasStrategicImpact&quot;,
+          &quot;impactScore&quot;,
+          &quot;headline&quot;,
+          &quot;keyChanges&quot;,
+          &quot;counterAction&quot;
+        ]
+      }
+    },
+    {
+      &quot;id&quot;: &quot;agent-relevance-filter&quot;,
+      &quot;role&quot;: &quot;Threshold Filter &amp; Safety Guard&quot;,
+      &quot;threshold&quot;: {
+        &quot;minImpactScore&quot;: 5,
+        &quot;requireStrategicFlag&quot;: true
+      }
+    },
+    {
+      &quot;id&quot;: &quot;agent-telegram-notifier&quot;,
+      &quot;role&quot;: &quot;Rich Card Telegram Dispatcher&quot;,
+      &quot;channel&quot;: &quot;Telegram Bot API&quot;,
+      &quot;format&quot;: &quot;MarkdownV2&quot;
+    }
+  ],
+  &quot;safety&quot;: {
+    &quot;humanApprovalRequired&quot;: false,
+    &quot;maxAlertsPerDay&quot;: 10,
+    &quot;rateLimitDomainMinutes&quot;: 1440
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="panel-section">
+      <div class="section-head">
+        <span class="eyebrow">OPEN SOURCE ESTUDADO</span>
+        <h2>Repositórios de Referência no GitHub</h2>
+      </div>
+      <div class="repos-grid">
+        
+          <a class="repo-card" href="https://github.com/melgarafael/youtube-growth" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">melgarafael/youtube-growth ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/melgarafael/DeskcommCRM" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">melgarafael/DeskcommCRM ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">paperclipai/paperclip ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/DeskLabs-OpenSource/DeskVoice" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">DeskLabs-OpenSource/DeskVoice ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/n8n-io/nod" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">n8n-io/nod ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/nightly-labs/openbot" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">nightly-labs/openbot ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/rmyndharis/OpenWA" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">rmyndharis/OpenWA ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/mendableai/firecrawl.git" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">mendableai/firecrawl.git ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+      </div>
+    </section>
+
+    <section aria-label="Solução de problemas comuns">
+      <div class="section-head">
+        <span class="eyebrow">TROUBLESHOOTING</span>
+        <h2>Guia — Problemas Comuns</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Sintoma</th>
+            <th>Causa Provável</th>
+            <th>Como Resolver</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td><strong>A skill não aparece quando abro o agente no terminal</strong></td>
+        <td>O arquivo SKILL.md foi salvo fora da pasta .claude/skills/&lt;slug&gt;/ ou em sessão já aberta.</td>
+        <td>Confirme ~/.claude/skills/ep-03-firecrawl-deep-radar/SKILL.md e abra uma nova sessão na pasta do projeto.</td>
+      </tr>
+
+      <tr>
+        <td><strong>Erro de permissão ou chave não encontrada ao rodar</strong></td>
+        <td>Arquivo .env não carregado no shell atual ou nome da variável divergente.</td>
+        <td>Rode `set -a &amp;&amp; source .env &amp;&amp; set +a` e valide as permissões (`chmod 600 .env`).</td>
+      </tr>
+
+      <tr>
+        <td><strong>Comandos ou custos divergentes ao testar outro modelo de IA</strong></td>
+        <td>Provedor selecionado no exemplo usa nome de modelo diferente.</td>
+        <td>Selecione seu provedor na barra fixa do topo da página para adaptar os comandos.</td>
+      </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p><strong>Canal Modo Autônomo (<a href="https://www.instagram.com/modo.autonomo_ia/" target="_blank" rel="noopener noreferrer">@modo.autonomo_ia</a>)</strong> · Episódio <code>ep-03-firecrawl-deep-radar</code> · Palavra-chave: <code>RADAR</code></p>
+      <p>Todo código de automação deve operar com chaves exclusivamente no servidor (<code>.env</code>), trava de aprovação humana e verificação de custos em R$.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "modo_autonomo_playbook_ep-03-firecrawl-deep-radar";
+      var PROVIDERS = {
+        gemini: { id: 'gemini', nome: 'Google Gemini', env: 'GEMINI_API_KEY', modelo: 'gemini-3.8-flash' },
+        anthropic: { id: 'anthropic', nome: 'Claude / Anthropic', env: 'ANTHROPIC_API_KEY', modelo: 'claude-sonnet' },
+        openai: { id: 'openai', nome: 'OpenAI', env: 'OPENAI_API_KEY', modelo: 'gpt-4o' },
+        openrouter: { id: 'openrouter', nome: 'OpenRouter', env: 'OPENROUTER_API_KEY', modelo: 'openrouter/auto' }
+      };
+      var activeProvider = 'gemini';
+
+      var projectEl = document.getElementById('cfg-project');
+      var ipEl = document.getElementById('cfg-ip');
+      var sshEl = document.getElementById('cfg-ssh');
+      var tplNodes = Array.prototype.slice.call(document.querySelectorAll('.js-tpl'));
+      tplNodes.forEach(function (node) {
+        node.dataset.raw = node.textContent;
+      });
+
+      function slugify(val) {
+        return String(val || 'meu-projeto-ia')
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'meu-projeto-ia';
+      }
+
+      function applyTemplates() {
+        var proj = (projectEl.value || '').trim() || 'Meu Projeto IA';
+        var ip = (ipEl.value || '').trim() || '203.0.113.10';
+        var ssh = (sshEl.value || '').trim() || '22';
+        var prov = PROVIDERS[activeProvider] || PROVIDERS.gemini;
+        var map = {
+          '{{PROJETO}}': proj,
+          '{{PROJETO_SLUG}}': slugify(proj),
+          '{{VPS_IP}}': ip,
+          '{{PORTA_SSH}}': ssh,
+          '{{PROVEDOR_ID}}': prov.id,
+          '{{PROVEDOR_NOME}}': prov.nome,
+          '{{PROVEDOR_ENV}}': prov.env,
+          '{{PROVEDOR_MODELO}}': prov.modelo
+        };
+        tplNodes.forEach(function (node) {
+          var txt = node.dataset.raw || '';
+          Object.keys(map).forEach(function (token) {
+            txt = txt.split(token).join(map[token]);
+          });
+          node.textContent = txt;
+        });
+      }
+
+      [projectEl, ipEl, sshEl].forEach(function (el) {
+        if (el) el.addEventListener('input', applyTemplates);
+      });
+
+      document.querySelectorAll('.pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeProvider = btn.getAttribute('data-provider') || 'gemini';
+          document.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          applyTemplates();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var panel = document.querySelector('.tab-panel[data-panel="' + tab + '"]');
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('.js-copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var box = btn.closest('.code-box');
+          var code = box ? box.querySelector('pre code') : null;
+          if (!code) return;
+          var orig = btn.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code.textContent).then(function () {
+              btn.textContent = 'Copiado!';
+              setTimeout(function () { btn.textContent = orig; }, 1600);
+            });
+          }
+        });
+      });
+
+      var checks = Array.prototype.slice.call(document.querySelectorAll('.js-step-checkbox'));
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+
+      function refreshProgress() {
+        var total = checks.length;
+        var done = 0;
+        checks.forEach(function (chk) {
+          var id = chk.getAttribute('data-step-id');
+          var card = chk.closest('.step-card');
+          if (chk.checked) {
+            done += 1;
+            saved[id] = true;
+            if (card) card.classList.add('is-done');
+          } else {
+            delete saved[id];
+            if (card) card.classList.remove('is-done');
+          }
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var lbl = document.getElementById('progress-label');
+        var fill = document.getElementById('progress-fill');
+        if (lbl) lbl.textContent = done + ' de ' + total + ' passos';
+        if (fill) fill.style.width = pct + '%';
+      }
+
+      checks.forEach(function (chk) {
+        var id = chk.getAttribute('data-step-id');
+        if (saved[id]) chk.checked = true;
+        chk.addEventListener('change', refreshProgress);
+      });
+
+      applyTemplates();
+      refreshProgress();
+    })();
+  </script>
+</body>
+</html>

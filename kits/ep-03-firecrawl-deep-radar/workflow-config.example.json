@@ -1,0 +1,92 @@
+{
+  "name": "ep-03-firecrawl-deep-radar",
+  "triggers": [
+    {
+      "id": "trigger-daily-cron",
+      "type": "cron",
+      "schedule": "0 3 * * *",
+      "timezone": "America/Sao_Paulo",
+      "description": "Daily trigger at 03:00 AM to minimize block rates"
+    },
+    {
+      "id": "trigger-diff-detected",
+      "type": "event",
+      "event": "DOM_MODIFIED_EVENT",
+      "condition": "diff.lines_changed > 0"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-crawler-executor",
+      "role": "Firecrawl Scraper Tool",
+      "endpoint": "http://localhost:3002/v1/scrape",
+      "parameters": {
+        "onlyMainContent": true,
+        "waitFor": 3000
+      }
+    },
+    {
+      "id": "agent-diff-engine",
+      "role": "Diff & Change Isolation Engine",
+      "method": "unified_diff",
+      "output": "structured_patch"
+    },
+    {
+      "id": "agent-llm-strategist",
+      "role": "Strategic AI Synthesizer",
+      "model": "gemini-1.5-flash",
+      "temperature": 0.1,
+      "schema": {
+        "type": "object",
+        "properties": {
+          "hasStrategicImpact": {
+            "type": "boolean"
+          },
+          "impactScore": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "headline": {
+            "type": "string"
+          },
+          "keyChanges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "counterAction": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "hasStrategicImpact",
+          "impactScore",
+          "headline",
+          "keyChanges",
+          "counterAction"
+        ]
+      }
+    },
+    {
+      "id": "agent-relevance-filter",
+      "role": "Threshold Filter & Safety Guard",
+      "threshold": {
+        "minImpactScore": 5,
+        "requireStrategicFlag": true
+      }
+    },
+    {
+      "id": "agent-telegram-notifier",
+      "role": "Rich Card Telegram Dispatcher",
+      "channel": "Telegram Bot API",
+      "format": "MarkdownV2"
+    }
+  ],
+  "safety": {
+    "humanApprovalRequired": false,
+    "maxAlertsPerDay": 10,
+    "rateLimitDomainMinutes": 1440
+  }
+}

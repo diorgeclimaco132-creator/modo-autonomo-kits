@@ -1,0 +1,97 @@
+{
+  "name": "ep-youtube-growth-produtora-remotion",
+  "agents": [
+    {
+      "id": "agent-01-miner",
+      "name": "Minerador de Repositórios",
+      "model": "claude-3-7-sonnet",
+      "role": "Extração de diffs semânticos e commits de repositórios git"
+    },
+    {
+      "id": "agent-02-compiler",
+      "name": "Compilador de Dossiê",
+      "model": "claude-3-7-sonnet",
+      "role": "Estruturação de fatos técnicos auditáveis"
+    },
+    {
+      "id": "agent-03-validator",
+      "name": "Validador de Esquema",
+      "model": "local-json-schema-v7",
+      "role": "Garantia de conformidade de schema estruturado antes da escrita"
+    },
+    {
+      "id": "agent-04-scriptwriter",
+      "name": "Roteirista Narrativo",
+      "model": "claude-3-7-sonnet",
+      "role": "Redação de roteiro com timing por segundo"
+    },
+    {
+      "id": "agent-05-deskvoice",
+      "name": "Sintetizador DeskVoice",
+      "model": "deskvoice-neural-v2",
+      "role": "Síntese de voz com cues de milissegundos (12ms)"
+    },
+    {
+      "id": "agent-06-director",
+      "name": "Diretor de Arte Remotion",
+      "model": "claude-3-7-sonnet",
+      "role": "Construção de código React e animações orientadas a frames"
+    },
+    {
+      "id": "agent-07-governor",
+      "name": "Governador Paperclip",
+      "model": "paperclip-budget-guard-v1",
+      "role": "Travamento de custos e aprovação orçamentária pré-execução"
+    },
+    {
+      "id": "agent-08-readability",
+      "name": "Auditor de Legibilidade",
+      "model": "gemini-2.5-flash",
+      "role": "Verificação de contraste e zona segura de legendas"
+    },
+    {
+      "id": "agent-09-render-manager",
+      "name": "Gerenciador de Render Chromium",
+      "model": "remotion-orchestrator",
+      "role": "Paralelização de 4 workers Chromium em hardware reduzido"
+    },
+    {
+      "id": "agent-10-qc",
+      "name": "Controlador de Qualidade",
+      "model": "ffmpeg-inspect-engine",
+      "role": "Detecção de congelamento, frames pretos ou dessincronia"
+    },
+    {
+      "id": "agent-11-distributor",
+      "name": "Distribuidor DeskcommCRM",
+      "model": "webhook-dispatcher",
+      "role": "Notificação e entrega de mídias finais"
+    }
+  ],
+  "triggers": [
+    {
+      "id": "trig-webhook",
+      "type": "webhook",
+      "endpoint": "/api/v1/trigger/pipeline"
+    },
+    {
+      "id": "trig-repo-commit",
+      "type": "github-push",
+      "repo": "melgarafael/youtube-growth"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "maxBudgetPerRunBRL": 0.18,
+    "maxBudgetPerRunUSD": 0.03,
+    "enforceZeroCostFailsafe": true
+  }
+}
