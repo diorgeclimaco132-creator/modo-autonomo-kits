@@ -6,6 +6,7 @@
 
 ## Kits Disponíveis
 
+- **`REMOTION`** — [Pipeline de Edição Autônoma de Vídeo com Claude e Remotion na VPS](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-edicao-video-autonoma-remotion/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-edicao-video-autonoma-remotion/ep-edicao-video-autonoma-remotion-kit.zip))
 - **`ZAP24H`** — [Agente Comercial Autônomo no WhatsApp na Sua Própria VPS (Sem Mensalidade)](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-whatsapp-vendedor-vps-24h/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-whatsapp-vendedor-vps-24h/ep-whatsapp-vendedor-vps-24h-kit.zip) · [YouTube Short](https://youtu.be/UKCs_W01k2M))
 - **`PRODUTORA`** — [Montei uma Produtora com 11 Agentes de IA em VPS de R$ 45,49/mês (Claude Code + Remotion + Paperclip)](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-youtube-growth-produtora-remotion/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-youtube-growth-produtora-remotion/ep-youtube-growth-produtora-remotion-kit.zip) · [YouTube](https://youtu.be/Y5DmR6dJ4eo))
 - **`DESKVOICE`** — [PABX Asterisk com IA de Voz em Tempo Real por R$ 0,08 o Minuto](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-deskvoice-secretaria-ia-pabx/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-deskvoice-secretaria-ia-pabx/ep-deskvoice-secretaria-ia-pabx-kit.zip) · [YouTube Short](https://youtu.be/7pl0KFlNgK4))

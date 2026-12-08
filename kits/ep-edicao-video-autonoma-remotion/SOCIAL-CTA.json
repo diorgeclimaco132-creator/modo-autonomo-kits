@@ -1,0 +1,13 @@
+{
+  "keyword": "REMOTION",
+  "pt": {
+    "reelCaption": "Adeus Premiere! Montei uma pipeline 100% autônoma que pega meu áudio bruto, corta respirações e renderiza o Short pronto em 4K na minha VPS por apenas R$ 0,42 por vídeo! 🚀 Comente REMOTION que eu te envio o tutorial completo com o código do Claude Code.",
+    "youtubeDescription": "Neste episódio de dezembro de 2026, mostramos a arquitetura completa de edição de vídeo programática utilizando Claude Code e Remotion rodando em uma VPS Linux de R$ 45/mês. Aprenda a remover silêncios com Whisper e renderizar Shorts verticais automaticamente a 60fps sem abrir nenhum editor manual.",
+    "pinnedComment": "Quer o template do Remotion e os scripts do Claude Code? Comente REMOTION ou baixe pelo link na bio!"
+  },
+  "en": {
+    "reelCaption": "No more timeline editing! Built a fully autonomous agent pipeline using Claude Code and Remotion on my VPS. Cuts pauses, animates subtitles, and exports 4K Shorts for $0.07 per video! 🎬 Comment REMOTION to get the complete setup code.",
+    "youtubeDescription": "In this late 2026 walkthrough, we demonstrate how to orchestrate autonomous video editing on a headless VPS using Claude Code and Remotion. Trim audio pauses via Whisper and synthesize dynamic React video compositions rendered to 1080x1920 60fps for less than $0.10 each.",
+    "pinnedComment": "Comment REMOTION to get instant access to the starter template and Claude Code MCP automation commands!"
+  }
+}

@@ -1,5 +1,19 @@
 [
   {
+    "slug": "ep-edicao-video-autonoma-remotion",
+    "keyword": "REMOTION",
+    "titlePt": "Pipeline de Edição Autônoma de Vídeo com Claude e Remotion na VPS",
+    "summaryPt": "Como substituir a edição manual de vídeo compilando timelines React com Claude Code e Remotion headless em uma VPS econômica.",
+    "format": "Short & Reel 9:16",
+    "kitPageUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-edicao-video-autonoma-remotion/",
+    "zipUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-edicao-video-autonoma-remotion/ep-edicao-video-autonoma-remotion-kit.zip",
+    "githubFolderUrl": "https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-edicao-video-autonoma-remotion",
+    "youtubeLongUrl": null,
+    "youtubeShortUrl": null,
+    "instagramMediaId": null,
+    "publishedAt": "2026-12-08T18:08:05.183Z"
+  },
+  {
     "slug": "ep-whatsapp-vendedor-vps-24h",
     "keyword": "ZAP24H",
     "titlePt": "Agente Comercial Autônomo no WhatsApp na Sua Própria VPS (Sem Mensalidade)",

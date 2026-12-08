@@ -1,0 +1,35 @@
+{
+  "name": "ep-edicao-video-autonoma-remotion",
+  "agents": [
+    {
+      "name": "Claude Code MCP Supervisor",
+      "model": "claude-3-7-sonnet-20250219",
+      "role": "Orchestrates silence detection, code synthesis of TSX components, and render dispatch"
+    },
+    {
+      "name": "Remotion Headless Runner",
+      "model": "remotion-cli-v4",
+      "role": "Compiles React canvas components and stitches video frames at 60fps"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "file_watch",
+      "path": "inputs/*.wav",
+      "action": "trigger_autonomous_compilation"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "maxRenderTimeoutSeconds": 180,
+    "allowSecretPrinting": false
+  }
+}
