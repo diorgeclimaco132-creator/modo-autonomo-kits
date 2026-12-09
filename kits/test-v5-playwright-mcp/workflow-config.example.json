@@ -1,0 +1,43 @@
+{
+  "name": "test-v5-playwright-mcp",
+  "agents": [
+    {
+      "role": "Claude Code Orchestrator",
+      "model": "claude-3-7-sonnet-20250219",
+      "description": "Reasons over the DOM, selects interactive elements, and decides next steps."
+    },
+    {
+      "role": "Playwright MCP Driver",
+      "runtime": "@modelcontextprotocol/server-playwright",
+      "tools": [
+        "browser_navigate",
+        "browser_click",
+        "browser_fill",
+        "browser_download",
+        "browser_screenshot"
+      ]
+    }
+  ],
+  "triggers": [
+    {
+      "type": "cli_prompt",
+      "example": "Acesse o portal de compras e baixe 50 notas fiscais"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "disallowedActions": [
+      "payment_confirmation",
+      "bulk_delete",
+      "user_creation"
+    ]
+  }
+}

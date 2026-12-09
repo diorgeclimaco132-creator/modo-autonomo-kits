@@ -1,0 +1,13 @@
+{
+  "keyword": "NAVEGADOR",
+  "pt": {
+    "reelCaption": "O Claude agora usa o Google Chrome sozinho para baixar relatórios e notas fiscais da sua empresa! 🚀\n\nNada de fazer scraping manual ou ficar clicando em 50 links repetitivos todo início de mês. Com o Playwright MCP, o agente abre a página, faz login e salva os PDFs na sua máquina por cerca de R$ 0,15 por lote.\n\nComente NAVEGADOR para receber o comando de instalação e o guia passo a passo completo!",
+    "youtubeDescription": "Neste episódio de 2026, mostramos como configurar o Playwright MCP no Claude Code para automatizar tarefas repetitivas em qualquer portal web sem APIs.\n\n🔗 Repositórios de código e referências:\n- DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- Paperclip AI: https://github.com/paperclipai/paperclip\n- OpenBot: https://github.com/nightly-labs/openbot\n- DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- n8n NOD: https://github.com/n8n-io/nod\n- YouTube Growth: https://github.com/melgarafael/youtube-growth\n\nCustos médios: cerca de R$ 0,15 por execução no Claude Code e servidor MCP 100% gratuito.\n\nComente NAVEGADOR para receber o template SKILL.md pronto para colar no seu terminal!",
+    "pinnedComment": "Quer o código do MCP pronto para rodar? Comente NAVEGADOR e te enviamos o kit completo no direct!"
+  },
+  "en": {
+    "reelCaption": "Claude can now control a live browser autonomously to download enterprise reports and supplier invoices! ⚡\n\nNo brittle scraping scripts or manual clicking through 50 pages every Monday. With Playwright MCP, Claude logs in, navigates dynamic DOMs, and downloads files for approximately $0.03 per run.\n\nComment NAVEGADOR to get the complete SKILL.md setup kit!",
+    "youtubeDescription": "In this 2026 walkthrough, learn how to configure Playwright MCP inside Claude Code to turn plain English prompts into autonomous browser actions across internal enterprise portals.\n\n🔗 Architecture References:\n- Paperclip AI: https://github.com/paperclipai/paperclip\n- DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- OpenBot: https://github.com/nightly-labs/openbot\n- DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- n8n NOD: https://github.com/n8n-io/nod\n- YouTube Growth: https://github.com/melgarafael/youtube-growth\n\nEstimated execution cost: ~$0.03 per run on API tokens.\n\nComment NAVEGADOR to receive the direct setup guide and CLI command snippets!",
+    "pinnedComment": "Need the exact CLI setup commands? Comment NAVEGADOR below and grab the full SKILL.md companion kit!"
+  }
+}

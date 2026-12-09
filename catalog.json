@@ -1,5 +1,19 @@
 [
   {
+    "slug": "test-v5-playwright-mcp",
+    "keyword": "NAVEGADOR",
+    "titlePt": "Playwright MCP: Como o Claude Usa o Navegador Sozinho na Sua Empresa",
+    "summaryPt": "Descubra como configurar o Playwright MCP no Claude para automatizar tarefas repetitivas no navegador, preenchimento de cadastros e extração de dados sem código.",
+    "format": "Short & Reel 9:16",
+    "kitPageUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/test-v5-playwright-mcp/",
+    "zipUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/test-v5-playwright-mcp/test-v5-playwright-mcp-kit.zip",
+    "githubFolderUrl": "https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/test-v5-playwright-mcp",
+    "youtubeLongUrl": null,
+    "youtubeShortUrl": null,
+    "instagramMediaId": null,
+    "publishedAt": "2026-12-09T02:14:55.937Z"
+  },
+  {
     "slug": "ep-edicao-video-autonoma-remotion",
     "keyword": "REMOTION",
     "titlePt": "Pipeline de Edição Autônoma de Vídeo com Claude e Remotion na VPS",
