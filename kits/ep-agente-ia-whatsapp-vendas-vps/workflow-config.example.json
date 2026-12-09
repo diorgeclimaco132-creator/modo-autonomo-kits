@@ -1,0 +1,36 @@
+{
+  "name": "ep-agente-ia-whatsapp-vendas-vps",
+  "agents": [
+    {
+      "id": "transcription-agent",
+      "role": "Audio Transcriber & Normalizer",
+      "model": "gemini-2.5-flash",
+      "description": "Receives binary OGG/Opus audio messages from Evolution API webhook and translates them into normalized text with sentiment tags."
+    },
+    {
+      "id": "sales-closer-agent",
+      "role": "Autonomous WhatsApp Sales Closer",
+      "model": "gemini-2.5-flash",
+      "description": "Analyzes context, checks product catalogs via tool calls, answers doubts with humanized cadence, and generates dynamic payment payloads."
+    }
+  ],
+  "triggers": [
+    {
+      "id": "whatsapp-inbound-webhook",
+      "type": "webhook",
+      "event": "messages.upsert",
+      "source": "Evolution API v2"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true
+  }
+}

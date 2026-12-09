@@ -1,0 +1,13 @@
+{
+  "keyword": "ZAP",
+  "pt": {
+    "reelCaption": "Adeus mensalidades de R$ 497/mês em plataformas de WhatsApp! 🚀 Montei um Agente de Vendas com IA rodando 100% em VPS própria de R$ 30/mês. Ele ouve áudios de clientes, confere estoque no banco de dados e gera o código PIX na hora. Comente ZAP que eu te envio o guia e o script completo no direct!",
+    "youtubeDescription": "Neste episódio prático de 2026, você vai aprender a colocar no ar um Agente de Vendas 100% autônomo no WhatsApp utilizando uma VPS econômica de aproximadamente R$ 30 a R$ 40 por mês.\n\nElimine custos abusivos de ferramentas SaaS e tenha controle total sobre seus dados e sua base de clientes.\n\n🔗 Repositórios e Projetos de Referência:\n- DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- YouTube Growth: https://github.com/melgarafael/youtube-growth\n- Paperclip AI: https://github.com/paperclipai/paperclip\n- DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- NOD: https://github.com/n8n-io/nod\n- OpenBot: https://github.com/nightly-labs/openbot\n\nDeixe seu comentário com a palavra ZAP para receber o starter kit com os arquivos de deploy!",
+    "pinnedComment": "Quer o código fonte, o arquivo docker-compose e o template de prompts testado? Comente ZAP aqui embaixo que te envio o link direto!"
+  },
+  "en": {
+    "reelCaption": "Stop wasting $150/month on proprietary WhatsApp bots! 🤖 In this build, I deployed a fully self-hosted AI Sales Agent on a $5/mo VPS. It listens to voice memos, checks live inventory via vector database, and drops payment links automatically. Comment ZAP to get the full starter repository!",
+    "youtubeDescription": "In this 2026 hands-on episode, learn how to build and host your own Autonomous WhatsApp Sales Agent on an affordable cloud VPS ($5 to $7/month).\n\nCut your SaaS bill to zero and keep complete privacy of your leads and database.\n\n🔗 Reference Open Source Repositories:\n- DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- YouTube Growth: https://github.com/melgarafael/youtube-growth\n- Paperclip AI: https://github.com/paperclipai/paperclip\n- DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- NOD: https://github.com/n8n-io/nod\n- OpenBot: https://github.com/nightly-labs/openbot\n\nDrop a comment with ZAP to receive the production kit and instructions!",
+    "pinnedComment": "Want the complete docker configuration, system prompts, and tool templates? Comment ZAP below to grab the starter kit!"
+  }
+}

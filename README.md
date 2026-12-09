@@ -6,6 +6,7 @@
 
 ## Kits Disponíveis
 
+- **`ZAP`** — [Agente de Vendas no WhatsApp Rodando em VPS Própria](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vendas-vps/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vendas-vps/ep-agente-ia-whatsapp-vendas-vps-kit.zip))
 - **`NAVEGADOR`** — [Playwright MCP: Como o Claude Usa o Navegador Sozinho na Sua Empresa](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/test-v5-playwright-mcp/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/test-v5-playwright-mcp/test-v5-playwright-mcp-kit.zip) · [YouTube Short](https://youtu.be/tLm4OZjY-14))
 - **`REMOTION`** — [Pipeline de Edição Autônoma de Vídeo com Claude e Remotion na VPS](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-edicao-video-autonoma-remotion/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-edicao-video-autonoma-remotion/ep-edicao-video-autonoma-remotion-kit.zip) · [YouTube Short](https://youtu.be/qSaXSyU-mwY))
 - **`ZAP24H`** — [Agente Comercial Autônomo no WhatsApp na Sua Própria VPS (Sem Mensalidade)](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-whatsapp-vendedor-vps-24h/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-whatsapp-vendedor-vps-24h/ep-whatsapp-vendedor-vps-24h-kit.zip) · [YouTube Short](https://youtu.be/UKCs_W01k2M))
