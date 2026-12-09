@@ -1,0 +1,73 @@
+{
+  "name": "ep-agente-ia-computador-proprio-nod",
+  "topic": "Agente autônomo com máquina virtual isolada que abre navegador, pesquisa extratos e baixa notas fiscais sem intervenção manual.",
+  "agents": [
+    {
+      "id": "agent-1",
+      "role": "trigger",
+      "label": "Gatilho Cron"
+    },
+    {
+      "id": "agent-2",
+      "role": "tool",
+      "label": "Sobe VM Isolada"
+    },
+    {
+      "id": "agent-3",
+      "role": "agent",
+      "label": "Agente no Browser"
+    },
+    {
+      "id": "agent-4",
+      "role": "output",
+      "label": "Entrega Segura no S3"
+    }
+  ],
+  "commands": [
+    "$ nod runner --sandbox financeiro-isolado",
+    "✓ Subindo micro-VM descartável (210ms)",
+    "✓ Abrindo chromium via ponte MCP",
+    "✓ Extrato lido com sucesso: 47 lançamentos",
+    "✓ Notas fiscais salvas: 12 PDFs -> s3://cofre-2026",
+    "✓ Destruindo máquina virtual com segurança",
+    "$ nod runner --sandbox isolated-finance",
+    "✓ Provisioning firecracker micro-VM (210ms)"
+  ],
+  "referenceRepos": [
+    {
+      "name": "melgarafael/youtube-growth",
+      "url": "https://github.com/melgarafael/youtube-growth",
+      "summary": ""
+    },
+    {
+      "name": "melgarafael/DeskcommCRM",
+      "url": "https://github.com/melgarafael/DeskcommCRM",
+      "summary": ""
+    },
+    {
+      "name": "paperclipai/paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "summary": ""
+    },
+    {
+      "name": "DeskLabs-OpenSource/DeskVoice",
+      "url": "https://github.com/DeskLabs-OpenSource/DeskVoice",
+      "summary": ""
+    },
+    {
+      "name": "n8n-io/nod",
+      "url": "https://github.com/n8n-io/nod",
+      "summary": ""
+    },
+    {
+      "name": "nightly-labs/openbot",
+      "url": "https://github.com/nightly-labs/openbot",
+      "summary": ""
+    }
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "secretsViaEnvOnly": true,
+    "maxBudgetUsdPerRun": 1
+  }
+}

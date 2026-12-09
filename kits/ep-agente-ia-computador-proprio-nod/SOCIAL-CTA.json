@@ -1,0 +1,13 @@
+{
+  "keyword": "EP",
+  "pt": {
+    "reelCaption": "Agente Autônomo com Computador Isolado Baixa Notas Fiscais por R$ 0,23\n\nQuer a skill pronta + guia passo a passo desse fluxo funcionando na sua máquina?\nComenta \"EP\" aqui embaixo que eu te envio!",
+    "youtubeDescription": "Pare de baixar extratos bancários e notas fiscais na mão. Veja como um agente autônomo dentro de uma máquina virtual isolada e descartável faz tudo por R$ 0,23 a rodada.\n\n📦 Kit completo do episódio (ep-agente-ia-computador-proprio-nod-kit.zip) com SKILL.md, guia em Português e config inicial.",
+    "pinnedComment": "Comenta \"EP\" para receber o link do kit completo (SKILL.md + guia passo a passo)!"
+  },
+  "en": {
+    "reelCaption": "Autonomous AI Agent in Isolated Sandbox Downloads Invoices for $0.04\n\nWant the ready-to-run SKILL.md + setup guide?\nComment \"EP\" below and I will send it over!",
+    "youtubeDescription": "Stop pulling bank statements and tax invoices by hand. Here is how an autonomous agent inside an isolated disposable micro-VM executes browser tasks safely for 4 cents per run.\n\n📦 Includes full companion kit (ep-agente-ia-computador-proprio-nod-kit.zip) with SKILL.md, setup guide, and starter config.",
+    "pinnedComment": "Comment \"EP\" to grab the complete starter kit (SKILL.md + guide)!"
+  }
+}
