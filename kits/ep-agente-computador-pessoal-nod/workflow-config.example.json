@@ -1,0 +1,61 @@
+{
+  "name": "ep-agente-computador-pessoal-nod",
+  "triggers": [
+    {
+      "id": "trigger-cancel-request",
+      "name": "Gatilho: Cancelar Assinatura",
+      "type": "cli_or_webhook",
+      "payload": {
+        "service": "telecom",
+        "intent": "terminate_contract",
+        "saveProof": true
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-nod-desktop",
+      "name": "Abre Browser na Sandbox",
+      "model": "gemini-2.5-pro",
+      "systemPrompt": "Você é o Nod, um operador de computador virtual. Navegue com cuidado, encontre as opções de cancelamento ocultas e garanta que nenhuma taxa indevida seja aceita.",
+      "tools": [
+        "tool-visual-screen-decoder",
+        "tool-sandbox-mouse-keyboard",
+        "tool-session-purger"
+      ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool-visual-screen-decoder",
+      "name": "Decodificador Visual de Telas",
+      "type": "computer_vision",
+      "description": "Recebe o screenshot do display virtual e retorna caixas delimitadoras de botões, links camuflados e campos de formulário."
+    },
+    {
+      "id": "tool-sandbox-mouse-keyboard",
+      "name": "Mouse e Teclado Humano",
+      "type": "desktop_interaction",
+      "description": "Gera trajetórias suaves de cursor e eventos de digitação realistas dentro do servidor X11/Xvfb."
+    },
+    {
+      "id": "tool-session-purger",
+      "name": "Expurgador de Sessão",
+      "type": "security_cleanup",
+      "description": "Destrói contêineres, cookies de sessão e arquivos temporários em milissegundos após o encerramento do contrato."
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/melgarafael/youtube-growth"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "maxDurationMinutes": 10,
+    "zeroDataRetention": true
+  }
+}

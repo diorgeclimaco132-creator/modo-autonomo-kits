@@ -1,0 +1,13 @@
+{
+  "keyword": "SANDBOX",
+  "pt": {
+    "reelCaption": "Cansado de perder 40 minutos tentando cancelar planos e assinaturas? 🤖 O Nod é o agente com computador próprio que abre uma sandbox isolada, encontra os botões escondidos e cancela tudo por você por menos de R$ 0,15 de custo de IA! Comente SANDBOX para receber o código e o SKILL.md completo.",
+    "youtubeDescription": "Neste episódio de 10 de dezembro de 2026, mostramos o funcionamento prático do Nod: um agente com navegador e desktop próprio rodando em sandbox isolada (Xvfb :99). Ele enfrenta dark patterns, cancela contratos com segurança e expurga os dados de navegação em 380ms.\n\nCusto total do teste: menos de R$ 0,15 em tokens multimodais.\n\nLinks e repositórios oficiais analisados:\n- n8n-io/nod: https://github.com/n8n-io/nod\n- nightly-labs/openbot: https://github.com/nightly-labs/openbot\n- paperclipai/paperclip: https://github.com/paperclipai/paperclip\n- DeskLabs-OpenSource/DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- melgarafael/DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- melgarafael/youtube-growth: https://github.com/melgarafael/youtube-growth\n\nComente SANDBOX no vídeo para receber o guia no seu direct!",
+    "pinnedComment": "Quer o template completo do Nod com a sandbox Xvfb configurada para cancelar serviços no piloto automático? Comente SANDBOX que eu envio o link do repositório direto para você!"
+  },
+  "en": {
+    "reelCaption": "Tired of dealing with hidden cancellation buttons and retention traps? 🤖 Nod is the autonomous sandbox agent with its own virtual desktop that navigates dark patterns and terminates services for under $0.04. Comment SANDBOX to get the full source code and SKILL.md setup!",
+    "youtubeDescription": "In this December 10, 2026 episode, we break down Nod: an AI agent equipped with its own virtual desktop running inside an Xvfb sandbox (:99). Watch it visually detect hidden cancellation links, execute natural human-like clicks, record SHA-256 receipts, and purge credentials in 380ms.\n\nTotal run cost: under $0.04 in API calls.\n\nGitHub Repositories referenced:\n- n8n-io/nod: https://github.com/n8n-io/nod\n- nightly-labs/openbot: https://github.com/nightly-labs/openbot\n- paperclipai/paperclip: https://github.com/paperclipai/paperclip\n- DeskLabs-OpenSource/DeskVoice: https://github.com/DeskLabs-OpenSource/DeskVoice\n- melgarafael/DeskcommCRM: https://github.com/melgarafael/DeskcommCRM\n- melgarafael/youtube-growth: https://github.com/melgarafael/youtube-growth\n\nComment SANDBOX below to get the starter pack sent to you!",
+    "pinnedComment": "Drop the keyword SANDBOX below to receive the complete starter repo and setup guide for the Nod virtual desktop cancellation agent!"
+  }
+}
