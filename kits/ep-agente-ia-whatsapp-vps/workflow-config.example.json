@@ -1,0 +1,51 @@
+{
+  "name": "ep-agente-ia-whatsapp-vps",
+  "agents": [
+    {
+      "id": "router-agent",
+      "name": "Agente Roteador",
+      "model": "gemini-2.5-flash",
+      "description": "Routes incoming user intent, consults catalog, and decides payment tool invocation."
+    }
+  ],
+  "triggers": [
+    {
+      "id": "trg-whatsapp-msg",
+      "type": "webhook",
+      "name": "trigger: Mensagem Recebida",
+      "source": "WhatsApp Socket Gateway"
+    }
+  ],
+  "tools": [
+    {
+      "id": "mcp-payment-gateway",
+      "name": "tool: Gateway Cobrança",
+      "protocol": "mcp",
+      "actions": [
+        "gerar_pix_dinamico",
+        "generate_dynamic_invoice",
+        "verificar_status_transacao"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "id": "out-instant-confirm",
+      "name": "output: Confirmação Instantânea",
+      "target": "WhatsApp Message Dispatcher"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "maxAutonomousChargeBrl": 1000,
+    "maxAutonomousChargeUsd": 200
+  }
+}

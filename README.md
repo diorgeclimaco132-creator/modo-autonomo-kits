@@ -6,6 +6,7 @@
 
 ## Kits Disponíveis
 
+- **`AGENTE`** — [Agente Autônomo no WhatsApp que Vende e Cobra em VPS Barata](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vps/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vps/ep-agente-ia-whatsapp-vps-kit.zip))
 - **`EP`** — [Agente Autônomo com Computador Isolado Baixa Notas Fiscais por R$ 0,23](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-computador-proprio-nod/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-computador-proprio-nod/ep-agente-ia-computador-proprio-nod-kit.zip) · [YouTube Short](https://youtu.be/8W-ZEy-C3mM))
 - **`ZAP`** — [Agente de Vendas no WhatsApp Rodando em VPS Própria](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vendas-vps/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vendas-vps/ep-agente-ia-whatsapp-vendas-vps-kit.zip) · [YouTube Short](https://youtu.be/Yx6m6lcKXMU))
 - **`NAVEGADOR`** — [Playwright MCP: Como o Claude Usa o Navegador Sozinho na Sua Empresa](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/test-v5-playwright-mcp/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/test-v5-playwright-mcp/test-v5-playwright-mcp-kit.zip) · [YouTube Short](https://youtu.be/tLm4OZjY-14))

@@ -1,0 +1,13 @@
+{
+  "keyword": "AGENTE",
+  "pt": {
+    "reelCaption": "Coloquei uma IA para vender e gerar Pix no WhatsApp 24h por dia rodando numa VPS que custa só R$ 29,00 por mês! 🚀 O cliente pede, ela envia o Pix dinâmico e confirma a liberação em 40 segundos.\n\nComente AGENTE e receba o kit de implantação com código pronto e arquitetura MCP no seu direct!",
+    "youtubeDescription": "Neste episódio de dezembro de 2026, construímos do zero um agente autônomo no WhatsApp capaz de atender, vender e cobrar faturas bancárias sem depender de plataformas caras de automação. Usando uma VPS de R$ 29,00/mês, bibliotecas open-source e chamadas MCP diretas.\n\nRepositórios estudados:\n- melgarafael/DeskcommCRM\n- nightly-labs/openbot\n- DeskLabs-OpenSource/DeskVoice\n- paperclipai/paperclip\n- n8n-io/nod\n- melgarafael/youtube-growth\n\nComente AGENTE para baixar o template de configuração completo.",
+    "pinnedComment": "Quer subir seu vendedor autônomo de WhatsApp hoje mesmo gastando menos de R$ 35,00/mês? Comente AGENTE aqui embaixo que te envio o repositório e o checklist completo!"
+  },
+  "en": {
+    "reelCaption": "I built an autonomous WhatsApp sales & billing agent running on a $5/mo VPS that generates dynamic invoices and settles transactions in seconds! ⚡\n\nComment AGENTE and I'll DM you the starter kit, code templates, and complete MCP config!",
+    "youtubeDescription": "In this 2026 breakdown, we deploy a fully autonomous WhatsApp agent handling sales qualifying, dynamic checkout generation, and instant bank reconciliation on a self-hosted cloud VPS under $6/month.\n\nStudied Repositories:\n- melgarafael/DeskcommCRM\n- nightly-labs/openbot\n- DeskLabs-OpenSource/DeskVoice\n- paperclipai/paperclip\n- n8n-io/nod\n- melgarafael/youtube-growth\n\nComment AGENTE to receive the starter repo & production kit directly in your inbox.",
+    "pinnedComment": "Want the complete configuration and deploy scripts for this under-$6/mo autonomous sales stack? Drop the keyword AGENTE below!"
+  }
+}
