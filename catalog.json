@@ -1,5 +1,19 @@
 [
   {
+    "slug": "ep-nod-agente-desktop-n8n",
+    "keyword": "DESKTOP",
+    "titlePt": "Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho",
+    "summaryPt": "Descubra como a engine desktop local baseada em Electron com Computer Use e container isolado permite ao n8n cancelar assinaturas predatórias e cobrar faturas sem vazar credenciais.",
+    "format": "Short & Reel 9:16",
+    "kitPageUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-nod-agente-desktop-n8n/",
+    "zipUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-nod-agente-desktop-n8n/ep-nod-agente-desktop-n8n-kit.zip",
+    "githubFolderUrl": "https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-nod-agente-desktop-n8n",
+    "youtubeLongUrl": null,
+    "youtubeShortUrl": null,
+    "instagramMediaId": null,
+    "publishedAt": "2026-12-11T18:07:16.495Z"
+  },
+  {
     "slug": "ep-agencia-youtube-terminal-claude",
     "keyword": "AGENCIA",
     "titlePt": "Agência de YouTube no Terminal: 11 Agentes Editando Vídeos por R$ 0,80",

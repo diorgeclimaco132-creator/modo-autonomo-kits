@@ -1,0 +1,54 @@
+{
+  "name": "ep-nod-agente-desktop-n8n",
+  "triggers": [
+    {
+      "id": "trig_screen_01",
+      "name": "trigger: Captura Tela",
+      "type": "n8n-desktop-node.screenCapture",
+      "parameters": {
+        "mode": "sandboxed-window",
+        "format": "webp",
+        "quality": 85
+      }
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent_vision_01",
+      "name": "agent: Acha Botão",
+      "model": "gemini-2.5-flash",
+      "systemPrompt": "Identify exact UI coordinates [x, y] for target actions such as cancel subscription or download receipt without interacting with third-party ads."
+    },
+    {
+      "id": "tool_click_01",
+      "name": "tool: Clica Pixel",
+      "action": "dispatchClick",
+      "parameters": {
+        "humanConfirmation": true,
+        "clickType": "single-left"
+      }
+    },
+    {
+      "id": "output_eval_01",
+      "name": "output: Valida Ação",
+      "type": "evaluation",
+      "parameters": {
+        "targetCondition": "success_banner_present",
+        "webhookNotify": true
+      }
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/n8n-io/nod",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/nightly-labs/openbot",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/melgarafael/youtube-growth"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "isolatedSandbox": true,
+    "auditLogWebhook": "https://n8n.internal/webhook/nod-audit"
+  }
+}

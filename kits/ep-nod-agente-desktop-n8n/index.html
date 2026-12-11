@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho · Kit Modo Autônomo</title>
+  <meta name="description" content="Descubra como a engine desktop local baseada em Electron com Computer Use e container isolado permite ao n8n cancelar assinaturas predatórias e cobrar faturas sem vazar credenciais." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0e0907;
+      --surface: #16100d;
+      --surface-2: #1f1612;
+      --border: rgba(255, 178, 36, 0.16);
+      --border-soft: rgba(255, 255, 255, 0.08);
+      --text: #faf6f2;
+      --muted: #b7aca4;
+      --coral: #ff5a26;
+      --amber: #ffb224;
+      --cyan: #00d4ff;
+      --ok-bg: rgba(16, 185, 129, 0.1);
+      --ok-bd: rgba(16, 185, 129, 0.35);
+      --err-bg: rgba(239, 68, 68, 0.1);
+      --err-bd: rgba(239, 68, 68, 0.35);
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-bd: rgba(245, 158, 11, 0.4);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(255, 90, 38, 0.14), transparent 36%),
+        radial-gradient(circle at 88% 14%, rgba(0, 212, 255, 0.1), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .topbar {
+      border-bottom: 1px solid var(--border-soft);
+      background: rgba(14, 9, 7, 0.9);
+      backdrop-filter: blur(10px);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-link {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      letter-spacing: 0.02em;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      box-shadow: 0 0 14px rgba(255, 90, 38, 0.7);
+    }
+    .top-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+    .top-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+    .hero {
+      background: linear-gradient(180deg, rgba(31, 22, 18, 0.9), rgba(22, 16, 13, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.65rem, 4vw, 2.55rem);
+      line-height: 1.12;
+      margin: 0 0 12px;
+      background: linear-gradient(95deg, #ffffff 30%, var(--amber) 72%, var(--coral) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 0 20px;
+      max-width: 72ch;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .metric-card {
+      background: rgba(14, 9, 7, 0.7);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .metric-label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .metric-value {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.04rem;
+      color: var(--amber);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      color: #160c07;
+    }
+    .btn-outline {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      background: rgba(22, 16, 13, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .config-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .field label {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+    .field input {
+      width: 100%;
+      background: #0e0907;
+      color: var(--text);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+    }
+    .field input:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+    .provider-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .provider-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      background: #0e0907;
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: rgba(255, 178, 36, 0.1);
+    }
+    .progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--amber);
+    }
+    .progress-track {
+      width: 130px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--coral), var(--amber));
+      transition: width 0.25s ease;
+    }
+    .privacy-note {
+      margin: 8px 0 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .section-head {
+      margin: 28px 0 14px;
+    }
+    .section-head h2 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: 1.38rem;
+      margin: 0;
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 18px 18px 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s ease;
+    }
+    .step-card.is-done {
+      border-color: var(--ok-bd);
+    }
+    .step-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .step-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .step-part {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .step-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255, 178, 36, 0.12);
+      color: var(--amber);
+      border: 1px solid var(--border);
+    }
+    .step-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .step-card h3 {
+      font-family: 'Bricolage Grotesque', sans-serif;
+      margin: 0 0 8px;
+      font-size: 1.14rem;
+    }
+    .step-summary {
+      margin: 0 0 12px;
+      color: #e6ded8;
+      white-space: pre-line;
+      font-size: 0.94rem;
+    }
+    .code-box {
+      background: #0a0705;
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .code-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid var(--border-soft);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .btn-copy {
+      background: var(--surface-2);
+      color: var(--amber);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+    pre {
+      margin: 0;
+      padding: 12px;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #f8f2ec;
+    }
+    .callout {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      margin-top: 8px;
+      border: 1px solid transparent;
+    }
+    .callout-ok { background: var(--ok-bg); border-color: var(--ok-bd); }
+    .callout-err { background: var(--err-bg); border-color: var(--err-bd); }
+    .callout-warn { background: var(--warn-bg); border-color: var(--warn-bd); }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--amber);
+      border-color: var(--amber);
+      background: var(--surface-2);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .repo-card {
+      display: block;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 14px;
+      color: var(--text);
+    }
+    .repo-card:hover { border-color: var(--cyan); text-decoration: none; }
+    .repo-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.86rem;
+      color: var(--cyan);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .repo-card p { margin: 0; font-size: 0.84rem; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.86rem;
+    }
+    th, td {
+      padding: 11px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border-soft);
+      vertical-align: top;
+    }
+    th {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      color: var(--amber);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    footer {
+      margin-top: 38px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-soft);
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-link" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits">
+        <span class="brand-dot"></span>
+        <span>MODO AUTÔNOMO · KITS</span>
+      </a>
+      <div class="top-links">
+        <span class="top-pill">PALAVRA-CHAVE: DESKTOP</span>
+        <a class="top-pill" href="https://diorgeclimaco132-creator.github.io/modo-autonomo-kits">Todos os Kits</a>
+        <a class="top-pill" href="https://www.instagram.com/modo.autonomo_ia/" target="_blank" rel="noopener noreferrer">@modo.autonomo_ia</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Material do Episódio · Short &amp; Reel 9:16 · 2026</span>
+      <h1>Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho</h1>
+      <p class="hero-sub">Descubra como a engine desktop local baseada em Electron com Computer Use e container isolado permite ao n8n cancelar assinaturas predatórias e cobrar faturas sem vazar credenciais.</p>
+      <div class="metrics-grid">
+        
+      <div class="metric-card">
+        <span class="metric-label">Tempo de Setup</span>
+        <strong class="metric-value">~10 MIN</strong>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Infra Recomendada</span>
+        <strong class="metric-value">VPS Linux / Node 22+</strong>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Custo Base Estimado</span>
+        <strong class="metric-value">R$ 38,00/mês</strong>
+      </div>
+
+      <div class="metric-card">
+        <span class="metric-label">Trilha Completa</span>
+        <strong class="metric-value">7 PASSOS</strong>
+      </div>
+      </div>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./ep-nod-agente-desktop-n8n-kit.zip" download>⬇ Baixar Kit Completo (.zip)</a>
+        
+        
+        <a class="btn btn-outline" href="https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-nod-agente-desktop-n8n" target="_blank" rel="noopener noreferrer">⌘ Arquivos no GitHub</a>
+      </div>
+    </section>
+
+    <section class="sticky-bar" aria-label="Personalizar comandos">
+      <div class="config-grid">
+        <div class="field">
+          <label for="cfg-project">Nome do seu projeto</label>
+          <input id="cfg-project" type="text" value="Meu Projeto IA" />
+        </div>
+        <div class="field">
+          <label for="cfg-ip">IP ou domínio da VPS</label>
+          <input id="cfg-ip" type="text" value="203.0.113.10" />
+        </div>
+        <div class="field">
+          <label for="cfg-ssh">Porta SSH</label>
+          <input id="cfg-ssh" type="text" value="22" />
+        </div>
+      </div>
+      <div class="provider-row">
+        <div class="provider-pills" role="group" aria-label="Provedor de IA">
+          <button type="button" class="pill-btn active" data-provider="gemini">Google Gemini</button>
+          <button type="button" class="pill-btn" data-provider="anthropic">Claude / Anthropic</button>
+          <button type="button" class="pill-btn" data-provider="openai">OpenAI</button>
+          <button type="button" class="pill-btn" data-provider="openrouter">OpenRouter</button>
+        </div>
+        <div class="progress-wrap">
+          <span id="progress-label">0 de 7 passos</span>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+        </div>
+      </div>
+      <p class="privacy-note">Os campos acima atualizam os comandos apenas no seu navegador (sem enviar dados nem coletar chaves de API).</p>
+    </section>
+
+    <section aria-label="Passo a passo interativo">
+      <div class="section-head">
+        <span class="eyebrow">PLAYBOOK GUIADO</span>
+        <h2>Passo a Passo para Rodar na Prática</h2>
+      </div>
+      
+      <article class="step-card" data-step-id="step-1">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 1 — Ambiente &amp; Credenciais</span>
+            <span class="step-badge">PASSO 01</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-1" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>Visão Geral e Setup Inicial</h3>
+        <p class="step-summary js-tpl"># Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho
+
+Neste guia prático atualizado para dezembro de **2026**, você aprenderá a configurar um agente de PC open-source com **n8n** e a engine **Nod** (baseada em Electron e MCP). O agente roda tarefas de visualização e clique de forma isolada, impedindo o vazamento de senhas locais e exigindo aprovação no WhatsApp ou Telegram antes de qualquer ação financeira irreversível.
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">$ n8n-desktop-node --connect mcp://local.nod
+✓ Enclave autenticado com n8n self-hosted
+$ tarefa: cancelar_plano url=ferramenta.com</code></pre>
+        </div>
+        <div class="callout callout-ok"><strong>VOCÊ DEVE VER:</strong> <span class="js-tpl">Estrutura do projeto {{PROJETO}} pronta e pasta .claude/skills/ep-nod-agente-desktop-n8n/ criada sem erros.</span></div>
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-2">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 1 — Ambiente &amp; Credenciais</span>
+            <span class="step-badge">PASSO 02</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-2" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>2. Estimativa de Custos (Dezembro de 2026)</h3>
+        <p class="step-summary js-tpl">| Item | Custo Médio Estimado | Frequência |
+| :--- | :--- | :--- |
+| VPS Host (2 vCPU, 4GB RAM) para o n8n | R$ 32,00 a R$ 48,00 | Mensal |
+| API de Visão (Gemini 2.5 Flash / Claude) | R$ 0,02 a R$ 0,05 por tarefa | Por execução |
+| Engine Nod + Electron | R$ 0,00 (Open-Source) | Grátis |
+| **Custo Total Estimado** | **Aprox. R$ 38,00/mês** | Para ~200 cancelamentos/mês |
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">✓ Chromium isolado iniciado em 420ms
+✓ Coordenada clicada com sucesso: [x:842, y:310]
+✓ Cancelamento confirmado via webhook</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-3">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 2 — Instalação do Fluxo</span>
+            <span class="step-badge">PASSO 03</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-3" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>Passo 1: Instalação da CLI Nod Desktop</h3>
+        <p class="step-summary js-tpl">No terminal do seu computador (Linux, Mac ou WSL2):</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl"># Instale o pacote global do nod runtime
+npm install -g @n8n/desktop-node
+
+# Crie a pasta de trabalho segura
+mkdir -p ~/nod-workspace &amp;&amp; cd ~/nod-workspace</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-4">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 2 — Instalação do Fluxo</span>
+            <span class="step-badge">PASSO 04</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-4" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>Passo 2: Conectar ao Servidor MCP do n8n</h3>
+        <p class="step-summary js-tpl">Inicie a ponte local autenticada com seu n8n:</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">$ n8n-desktop-node --connect mcp://local.nod
+# Resposta esperada:
+# ✓ Enclave autenticado com n8n self-hosted</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-5">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 3 — Execução &amp; Segurança</span>
+            <span class="step-badge">PASSO 05</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-5" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>Passo 3: Executar a Tarefa de Cancelamento com Sandbox</h3>
+        <p class="step-summary js-tpl">Ao solicitar o cancelamento, o Nod sobe um Chromium em container efêmero em menos de 1 segundo:</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl">$ tarefa: cancelar_plano url=ferramenta.com
+# Saídas do terminal:
+# ✓ Chromium isolado iniciado em 420ms
+# ⚠️ Ação crítica detectada: Cancelamento de cobrança recorrente.
+# Solicitando autorização do operador humano via webhook...</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-6">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 3 — Execução &amp; Segurança</span>
+            <span class="step-badge">PASSO 06</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-6" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>Passo 4: Aprovação e Validação de Pixels</h3>
+        <p class="step-summary js-tpl">Após aprovação no n8n:
+
+---</p>
+        
+        <div class="code-box">
+          <div class="code-top">
+            <span>TERMINAL / CONFIG</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar</button>
+          </div>
+          <pre><code class="js-tpl"># ✓ Coordenada clicada com sucesso: [x:842, y:310]
+# ✓ Cancelamento confirmado via webhook</code></pre>
+        </div>
+        
+        
+        
+      </article>
+
+      <article class="step-card" data-step-id="step-7">
+        <div class="step-head">
+          <div class="step-meta">
+            <span class="step-part">Parte 3 — Execução &amp; Segurança</span>
+            <span class="step-badge">PASSO 07</span>
+          </div>
+          <label class="step-check">
+            <input type="checkbox" class="js-step-checkbox" data-step-id="step-7" />
+            <span>Concluído</span>
+          </label>
+        </div>
+        <h3>4. Boas Práticas e Regras de Segurança</h3>
+        <p class="step-summary js-tpl">1. **Isolamento de Sessão**: Nunca rode o agente com o perfil padrão do seu Chrome. Use sempre o container efêmero gerado pelo Nod (`NOD_WORKSPACE_ISOLATED=true`).
+2. **Human-in-the-Loop Obrigatório**: Sempre coloque uma trava de confirmação no n8n antes dos nós `Clica Pixel` que contenham palavras-chave como `Confirm`, `Delete`, `Cancel` ou `Pay`.
+3. **Limitação de Taxa**: Defina no n8n um limitador de no máximo 5 tarefas financeiras simultâneas para evitar bloqueios de IP.</p>
+        
+        
+        <div class="callout callout-err"><strong>SE DER ERRO / ARMADILHA:</strong> <span class="js-tpl">Nunca cole chaves reais de API nos prompts ou envie arquivos .env para repositórios públicos.</span></div>
+        
+      </article>
+    </section>
+
+    <section aria-label="Prompts e Arquivos do Kit">
+      <div class="section-head">
+        <span class="eyebrow">PRONTO PARA COPIAR E COLAR</span>
+        <h2>SKILL.md, Guia Completo & Config Segura</h2>
+      </div>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="skill">SKILL.md (Agente)</button>
+        <button type="button" class="tab-btn" data-tab="guide">GUIA-PRATICO-PT.md</button>
+        <button type="button" class="tab-btn" data-tab="config">workflow-config.example.json</button>
+      </div>
+      <div class="tab-panel active" data-panel="skill">
+        <div class="code-box">
+          <div class="code-top">
+            <span>SKILL.md</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar SKILL.md</button>
+          </div>
+          <pre><code>---
+name: nod-desktop-agent-n8n
+description: Execute autonomous desktop browser workflows via n8n and Nod MCP server with computer-use vision, sandboxed isolation, and mandatory human approval gates for critical billing actions.
+---
+
+# Nod Desktop Agent for n8n: Automated Subscription Cancellation &amp; Invoice Collection
+
+This skill enables an autonomous agent to connect a self-hosted n8n instance to local desktop automation using Nod, Electron, and the Model Context Protocol (MCP). It features screen capture, element detection via computer vision, sandboxed Chromium execution, and mandatory authorization prompts before executing destructive actions (e.g., subscription cancellation or payment submission).
+
+## Studied Architecture &amp; Reference Repositories
+- **n8n-io/nod**: https://github.com/n8n-io/nod — Desktop node runtime bridging n8n and OS execution.
+- **paperclipai/paperclip**: https://github.com/paperclipai/paperclip — Sandboxed agent execution &amp; computer-use primitives.
+- **nightly-labs/openbot**: https://github.com/nightly-labs/openbot — Autonomous desktop navigation and visual anchor resolution.
+- **DeskLabs-OpenSource/DeskVoice**: https://github.com/DeskLabs-OpenSource/DeskVoice — Lightweight desktop engine architecture.
+- **melgarafael/DeskcommCRM**: https://github.com/melgarafael/DeskcommCRM — Invoice handling and CRM synchronization pipelines.
+- **melgarafael/youtube-growth**: https://github.com/melgarafael/youtube-growth — Automation telemetry and workflow logging patterns.
+
+## Prerequisites
+1. Node.js 22 LTS or newer.
+2. Running n8n instance (self-hosted or cloud-connected via tunnel).
+3. Vision-capable LLM API Key (e.g., Gemini 2.5 Flash / Claude 3.7 Sonnet) configured in `~/.nod/config.json`.
+4. Linux (X11/Wayland), macOS, or Windows with hardware acceleration enabled.
+
+## CLI Quickstart
+
+```bash
+# 1. Connect Nod desktop node to self-hosted n8n
+n8n-desktop-node --connect mcp://local.nod
+
+# 2. Trigger task with domain constraint and isolated container
+task: cancel_sub domain=predatory-tool.com
+```
+
+## Workflow Execution Flow
+
+1. **Trigger Screen Capture (`trigger: Captura Tela`)**:
+   Captures current viewport or sandboxed browser container frame without exposing system-wide private windows.
+2. **Locate Button / Anchor (`agent: Acha Botão`)**:
+   Analyzes the screenshot using computer vision to return exact Cartesian coordinates `[x, y]` for target UI elements (e.g., &quot;Cancel Plan&quot;, &quot;Download Invoice PDF&quot;).
+3. **Human-in-the-Loop Gate**:
+   Halts if the detected action modifies billing, cancels subscriptions, or submits credentials. Emits approval request to n8n webhook.
+4. **Pixel Dispatch (`tool: Clica Pixel`)**:
+   Dispatches mouse movement, click events, and keyboard inputs directly to the isolated Chromium session.
+5. **Action Validation (`output: Valida Ação`)**:
+   Re-inspects DOM and screenshot to confirm status change (e.g., &quot;Subscription Canceled&quot; confirmation banner) and pushes completion webhook to n8n.
+
+## Environment Variables
+
+```env
+N8N_MCP_ENDPOINT=http://127.0.0.1:5678/mcp
+NOD_WORKSPACE_ISOLATED=true
+NOD_REQUIRE_APPROVAL=true
+GEMINI_API_KEY=env:GEMINI_API_KEY
+```</code></pre>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="guide">
+        <div class="code-box">
+          <div class="code-top">
+            <span>GUIA-PRATICO-PT.md</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar Guia</button>
+          </div>
+          <pre><code># Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho
+
+Neste guia prático atualizado para dezembro de **2026**, você aprenderá a configurar um agente de PC open-source com **n8n** e a engine **Nod** (baseada em Electron e MCP). O agente roda tarefas de visualização e clique de forma isolada, impedindo o vazamento de senhas locais e exigindo aprovação no WhatsApp ou Telegram antes de qualquer ação financeira irreversível.
+
+---
+
+## 1. Repositórios de Referência Analisados
+- [n8n-io/nod](https://github.com/n8n-io/nod): Motor oficial de nós desktop e integração MCP local.
+- [paperclipai/paperclip](https://github.com/paperclipai/paperclip): Sandboxing de navegador para agentes autônomos.
+- [nightly-labs/openbot](https://github.com/nightly-labs/openbot): Mapeamento de cliques e visão computacional em tela.
+- [DeskLabs-OpenSource/DeskVoice](https://github.com/DeskLabs-OpenSource/DeskVoice): Arquitetura de cliente Electron enxuto.
+- [melgarafael/DeskcommCRM](https://github.com/melgarafael/DeskcommCRM): Automação de cobranças e faturas via CRM.
+- [melgarafael/youtube-growth](https://github.com/melgarafael/youtube-growth): Métricas de monitoramento e logs estruturados.
+
+---
+
+## 2. Estimativa de Custos (Dezembro de 2026)
+
+| Item | Custo Médio Estimado | Frequência |
+| :--- | :--- | :--- |
+| VPS Host (2 vCPU, 4GB RAM) para o n8n | R$ 32,00 a R$ 48,00 | Mensal |
+| API de Visão (Gemini 2.5 Flash / Claude) | R$ 0,02 a R$ 0,05 por tarefa | Por execução |
+| Engine Nod + Electron | R$ 0,00 (Open-Source) | Grátis |
+| **Custo Total Estimado** | **Aprox. R$ 38,00/mês** | Para ~200 cancelamentos/mês |
+
+---
+
+## 3. Passo a Passo de Instalação e Execução
+
+### Passo 1: Instalação da CLI Nod Desktop
+No terminal do seu computador (Linux, Mac ou WSL2):
+
+```bash
+# Instale o pacote global do nod runtime
+npm install -g @n8n/desktop-node
+
+# Crie a pasta de trabalho segura
+mkdir -p ~/nod-workspace &amp;&amp; cd ~/nod-workspace
+```
+
+### Passo 2: Conectar ao Servidor MCP do n8n
+Inicie a ponte local autenticada com seu n8n:
+
+```bash
+$ n8n-desktop-node --connect mcp://local.nod
+# Resposta esperada:
+# ✓ Enclave autenticado com n8n self-hosted
+```
+
+### Passo 3: Executar a Tarefa de Cancelamento com Sandbox
+Ao solicitar o cancelamento, o Nod sobe um Chromium em container efêmero em menos de 1 segundo:
+
+```bash
+$ tarefa: cancelar_plano url=ferramenta.com
+# Saídas do terminal:
+# ✓ Chromium isolado iniciado em 420ms
+# ⚠️ Ação crítica detectada: Cancelamento de cobrança recorrente.
+# Solicitando autorização do operador humano via webhook...
+```
+
+### Passo 4: Aprovação e Validação de Pixels
+Após aprovação no n8n:
+
+```bash
+# ✓ Coordenada clicada com sucesso: [x:842, y:310]
+# ✓ Cancelamento confirmado via webhook
+```
+
+---
+
+## 4. Boas Práticas e Regras de Segurança
+1. **Isolamento de Sessão**: Nunca rode o agente com o perfil padrão do seu Chrome. Use sempre o container efêmero gerado pelo Nod (`NOD_WORKSPACE_ISOLATED=true`).
+2. **Human-in-the-Loop Obrigatório**: Sempre coloque uma trava de confirmação no n8n antes dos nós `Clica Pixel` que contenham palavras-chave como `Confirm`, `Delete`, `Cancel` ou `Pay`.
+3. **Limitação de Taxa**: Defina no n8n um limitador de no máximo 5 tarefas financeiras simultâneas para evitar bloqueios de IP.</code></pre>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="config">
+        <div class="code-box">
+          <div class="code-top">
+            <span>workflow-config.example.json</span>
+            <button type="button" class="btn-copy js-copy-btn">Copiar JSON</button>
+          </div>
+          <pre><code>{
+  &quot;name&quot;: &quot;ep-nod-agente-desktop-n8n&quot;,
+  &quot;triggers&quot;: [
+    {
+      &quot;id&quot;: &quot;trig_screen_01&quot;,
+      &quot;name&quot;: &quot;trigger: Captura Tela&quot;,
+      &quot;type&quot;: &quot;n8n-desktop-node.screenCapture&quot;,
+      &quot;parameters&quot;: {
+        &quot;mode&quot;: &quot;sandboxed-window&quot;,
+        &quot;format&quot;: &quot;webp&quot;,
+        &quot;quality&quot;: 85
+      }
+    }
+  ],
+  &quot;agents&quot;: [
+    {
+      &quot;id&quot;: &quot;agent_vision_01&quot;,
+      &quot;name&quot;: &quot;agent: Acha Botão&quot;,
+      &quot;model&quot;: &quot;gemini-2.5-flash&quot;,
+      &quot;systemPrompt&quot;: &quot;Identify exact UI coordinates [x, y] for target actions such as cancel subscription or download receipt without interacting with third-party ads.&quot;
+    },
+    {
+      &quot;id&quot;: &quot;tool_click_01&quot;,
+      &quot;name&quot;: &quot;tool: Clica Pixel&quot;,
+      &quot;action&quot;: &quot;dispatchClick&quot;,
+      &quot;parameters&quot;: {
+        &quot;humanConfirmation&quot;: true,
+        &quot;clickType&quot;: &quot;single-left&quot;
+      }
+    },
+    {
+      &quot;id&quot;: &quot;output_eval_01&quot;,
+      &quot;name&quot;: &quot;output: Valida Ação&quot;,
+      &quot;type&quot;: &quot;evaluation&quot;,
+      &quot;parameters&quot;: {
+        &quot;targetCondition&quot;: &quot;success_banner_present&quot;,
+        &quot;webhookNotify&quot;: true
+      }
+    }
+  ],
+  &quot;referenceRepos&quot;: [
+    &quot;https://github.com/n8n-io/nod&quot;,
+    &quot;https://github.com/paperclipai/paperclip&quot;,
+    &quot;https://github.com/nightly-labs/openbot&quot;,
+    &quot;https://github.com/DeskLabs-OpenSource/DeskVoice&quot;,
+    &quot;https://github.com/melgarafael/DeskcommCRM&quot;,
+    &quot;https://github.com/melgarafael/youtube-growth&quot;
+  ],
+  &quot;safety&quot;: {
+    &quot;humanApprovalRequired&quot;: true,
+    &quot;isolatedSandbox&quot;: true,
+    &quot;auditLogWebhook&quot;: &quot;https://n8n.internal/webhook/nod-audit&quot;
+  }
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="panel-section">
+      <div class="section-head">
+        <span class="eyebrow">OPEN SOURCE ESTUDADO</span>
+        <h2>Repositórios de Referência no GitHub</h2>
+      </div>
+      <div class="repos-grid">
+        
+          <a class="repo-card" href="https://github.com/melgarafael/DeskcommCRM" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">melgarafael/DeskcommCRM ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/melgarafael/youtube-growth" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">melgarafael/youtube-growth ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/paperclipai/paperclip" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">paperclipai/paperclip ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/DeskLabs-OpenSource/DeskVoice" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">DeskLabs-OpenSource/DeskVoice ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/n8n-io/nod" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">n8n-io/nod ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/nightly-labs/openbot" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">nightly-labs/openbot ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+
+          <a class="repo-card" href="https://github.com/rmyndharis/OpenWA" target="_blank" rel="noopener noreferrer">
+            <div class="repo-name">rmyndharis/OpenWA ↗</div>
+            <p>Código-fonte e documentação oficial estudados neste episódio.</p>
+          </a>
+      </div>
+    </section>
+
+    <section aria-label="Solução de problemas comuns">
+      <div class="section-head">
+        <span class="eyebrow">TROUBLESHOOTING</span>
+        <h2>Guia — Problemas Comuns</h2>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Sintoma</th>
+            <th>Causa Provável</th>
+            <th>Como Resolver</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+      <tr>
+        <td><strong>A skill não aparece quando abro o agente no terminal</strong></td>
+        <td>O arquivo SKILL.md foi salvo fora da pasta .claude/skills/&lt;slug&gt;/ ou em sessão já aberta.</td>
+        <td>Confirme ~/.claude/skills/ep-nod-agente-desktop-n8n/SKILL.md e abra uma nova sessão na pasta do projeto.</td>
+      </tr>
+
+      <tr>
+        <td><strong>Erro de permissão ou chave não encontrada ao rodar</strong></td>
+        <td>Arquivo .env não carregado no shell atual ou nome da variável divergente.</td>
+        <td>Rode `set -a &amp;&amp; source .env &amp;&amp; set +a` e valide as permissões (`chmod 600 .env`).</td>
+      </tr>
+
+      <tr>
+        <td><strong>Comandos ou custos divergentes ao testar outro modelo de IA</strong></td>
+        <td>Provedor selecionado no exemplo usa nome de modelo diferente.</td>
+        <td>Selecione seu provedor na barra fixa do topo da página para adaptar os comandos.</td>
+      </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      <p><strong>Canal Modo Autônomo (<a href="https://www.instagram.com/modo.autonomo_ia/" target="_blank" rel="noopener noreferrer">@modo.autonomo_ia</a>)</strong> · Episódio <code>ep-nod-agente-desktop-n8n</code> · Palavra-chave: <code>DESKTOP</code></p>
+      <p>Todo código de automação deve operar com chaves exclusivamente no servidor (<code>.env</code>), trava de aprovação humana e verificação de custos em R$.</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "modo_autonomo_playbook_ep-nod-agente-desktop-n8n";
+      var PROVIDERS = {
+        gemini: { id: 'gemini', nome: 'Google Gemini', env: 'GEMINI_API_KEY', modelo: 'gemini-3.8-flash' },
+        anthropic: { id: 'anthropic', nome: 'Claude / Anthropic', env: 'ANTHROPIC_API_KEY', modelo: 'claude-sonnet' },
+        openai: { id: 'openai', nome: 'OpenAI', env: 'OPENAI_API_KEY', modelo: 'gpt-4o' },
+        openrouter: { id: 'openrouter', nome: 'OpenRouter', env: 'OPENROUTER_API_KEY', modelo: 'openrouter/auto' }
+      };
+      var activeProvider = 'gemini';
+
+      var projectEl = document.getElementById('cfg-project');
+      var ipEl = document.getElementById('cfg-ip');
+      var sshEl = document.getElementById('cfg-ssh');
+      var tplNodes = Array.prototype.slice.call(document.querySelectorAll('.js-tpl'));
+      tplNodes.forEach(function (node) {
+        node.dataset.raw = node.textContent;
+      });
+
+      function slugify(val) {
+        return String(val || 'meu-projeto-ia')
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'meu-projeto-ia';
+      }
+
+      function applyTemplates() {
+        var proj = (projectEl.value || '').trim() || 'Meu Projeto IA';
+        var ip = (ipEl.value || '').trim() || '203.0.113.10';
+        var ssh = (sshEl.value || '').trim() || '22';
+        var prov = PROVIDERS[activeProvider] || PROVIDERS.gemini;
+        var map = {
+          '{{PROJETO}}': proj,
+          '{{PROJETO_SLUG}}': slugify(proj),
+          '{{VPS_IP}}': ip,
+          '{{PORTA_SSH}}': ssh,
+          '{{PROVEDOR_ID}}': prov.id,
+          '{{PROVEDOR_NOME}}': prov.nome,
+          '{{PROVEDOR_ENV}}': prov.env,
+          '{{PROVEDOR_MODELO}}': prov.modelo
+        };
+        tplNodes.forEach(function (node) {
+          var txt = node.dataset.raw || '';
+          Object.keys(map).forEach(function (token) {
+            txt = txt.split(token).join(map[token]);
+          });
+          node.textContent = txt;
+        });
+      }
+
+      [projectEl, ipEl, sshEl].forEach(function (el) {
+        if (el) el.addEventListener('input', applyTemplates);
+      });
+
+      document.querySelectorAll('.pill-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeProvider = btn.getAttribute('data-provider') || 'gemini';
+          document.querySelectorAll('.pill-btn').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          applyTemplates();
+        });
+      });
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tab = btn.getAttribute('data-tab');
+          document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.remove('active'); });
+          document.querySelectorAll('.tab-panel').forEach(function (p) { p.classList.remove('active'); });
+          btn.classList.add('active');
+          var panel = document.querySelector('.tab-panel[data-panel="' + tab + '"]');
+          if (panel) panel.classList.add('active');
+        });
+      });
+
+      document.querySelectorAll('.js-copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var box = btn.closest('.code-box');
+          var code = box ? box.querySelector('pre code') : null;
+          if (!code) return;
+          var orig = btn.textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code.textContent).then(function () {
+              btn.textContent = 'Copiado!';
+              setTimeout(function () { btn.textContent = orig; }, 1600);
+            });
+          }
+        });
+      });
+
+      var checks = Array.prototype.slice.call(document.querySelectorAll('.js-step-checkbox'));
+      var saved = {};
+      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}') || {}; } catch (e) {}
+
+      function refreshProgress() {
+        var total = checks.length;
+        var done = 0;
+        checks.forEach(function (chk) {
+          var id = chk.getAttribute('data-step-id');
+          var card = chk.closest('.step-card');
+          if (chk.checked) {
+            done += 1;
+            saved[id] = true;
+            if (card) card.classList.add('is-done');
+          } else {
+            delete saved[id];
+            if (card) card.classList.remove('is-done');
+          }
+        });
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(saved)); } catch (e) {}
+        var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        var lbl = document.getElementById('progress-label');
+        var fill = document.getElementById('progress-fill');
+        if (lbl) lbl.textContent = done + ' de ' + total + ' passos';
+        if (fill) fill.style.width = pct + '%';
+      }
+
+      checks.forEach(function (chk) {
+        var id = chk.getAttribute('data-step-id');
+        if (saved[id]) chk.checked = true;
+        chk.addEventListener('change', refreshProgress);
+      });
+
+      applyTemplates();
+      refreshProgress();
+    })();
+  </script>
+</body>
+</html>

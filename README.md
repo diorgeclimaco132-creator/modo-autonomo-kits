@@ -6,6 +6,7 @@
 
 ## Kits Disponíveis
 
+- **`DESKTOP`** — [Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-nod-agente-desktop-n8n/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-nod-agente-desktop-n8n/ep-nod-agente-desktop-n8n-kit.zip))
 - **`AGENCIA`** — [Agência de YouTube no Terminal: 11 Agentes Editando Vídeos por R$ 0,80](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agencia-youtube-terminal-claude/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agencia-youtube-terminal-claude/ep-agencia-youtube-terminal-claude-kit.zip) · [YouTube Short](https://youtu.be/wBB3jLedEtc))
 - **`SANDBOX`** — [Nod: O Agente com Desktop Próprio em Sandbox que Cancela Assinaturas](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-computador-pessoal-nod/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-computador-pessoal-nod/ep-agente-computador-pessoal-nod-kit.zip) · [YouTube Short](https://youtu.be/pc9vkyJN3zA))
 - **`AGENTE`** — [Agente Autônomo no WhatsApp que Vende e Cobra em VPS Barata](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vps/) ([ZIP](https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-agente-ia-whatsapp-vps/ep-agente-ia-whatsapp-vps-kit.zip) · [YouTube Short](https://youtu.be/7dBlXu3VFj8))
