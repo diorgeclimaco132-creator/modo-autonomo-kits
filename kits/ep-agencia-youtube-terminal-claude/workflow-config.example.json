@@ -1,0 +1,62 @@
+{
+  "name": "ep-agencia-youtube-terminal-claude",
+  "agents": [
+    {
+      "id": "agent-01-auditor",
+      "name": "Channel Retention Auditor",
+      "role": "Pull official YouTube statistics to identify drop-off zones"
+    },
+    {
+      "id": "agent-02-seo",
+      "name": "AI SEO Engine",
+      "role": "Optimize video title and tags for generative AI search tools"
+    },
+    {
+      "id": "agent-03-scriptwriter",
+      "name": "Retention Scriptwriter",
+      "role": "Draft 3-act structured script with strict timing marks"
+    },
+    {
+      "id": "agent-04-remotion-sync",
+      "name": "Graphic Preset Sync",
+      "role": "Index and link 700 motion presets from local Remotion library"
+    },
+    {
+      "id": "agent-05-silence-cutter",
+      "name": "Audio Cadence Optimizer",
+      "role": "Detect and purge audio dead time over 0.8s threshold"
+    },
+    {
+      "id": "agent-06-privacy-guard",
+      "name": "Visual Privacy Guard",
+      "role": "Scan recorded frames and blur API keys and sensitive tokens"
+    },
+    {
+      "id": "agent-07-render-master",
+      "name": "Headless Remotion Master",
+      "role": "Compile final video artifact inside headless Linux environment"
+    }
+  ],
+  "triggers": [
+    {
+      "type": "cli",
+      "command": "paperclip run --pipeline=youtube-prod"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true,
+    "gatepoints": [
+      "Portão 1: Roteiro e Retenção",
+      "Portão 2: Mapa de Cortes de Silêncio",
+      "Portão 3: Conformidade de Privacidade e Render Master"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "keyword": "AGENCIA",
+  "pt": {
+    "reelCaption": "11 agentes de IA editando vídeos completos no terminal por apenas R$ 0,80 cada! 🚀 Chega de gastar R$ 800 por edição manual. Comente AGENCIA que eu te envio o starter kit com os 700 presets e código completo agora no direct! 🎬👇",
+    "youtubeDescription": "Neste episódio de dezembro de 2026, montamos uma agência audiovisual autônoma completa dentro do Claude Code e do terminal Linux usando Paperclip e Remotion.\n\nCustos reais abordados neste vídeo:\n- Custo por vídeo renderizado: R$ 0,80\n- Presets gráficos: Mais de 700 animações prontas\n- 3 portões de validação humana para zero alucinações e total privacidade.\n\nComente AGENCIA nos comentários para receber o repositório configurado!",
+    "pinnedComment": "Quer o código completo da agência com os 11 agentes e 700 presets Remotion? Comente AGENCIA aqui embaixo e receba o link direto no seu direct!"
+  },
+  "en": {
+    "reelCaption": "11 AI agents editing complete YouTube videos straight from your terminal for just $0.14 per render! 🚀 Say goodbye to $150 manual edits. Comment AGENCIA to get the full GitHub starter kit and 700 Remotion presets sent to your DMs right now! 🎬👇",
+    "youtubeDescription": "In this December 2026 episode, we assemble a complete automated YouTube production agency inside Claude Code and your terminal using Paperclip and Remotion.\n\nReal production costs demonstrated:\n- Cost per video rendered: $0.14\n- Integrated graphics: 700+ motion modules\n- 3 mandatory human check gates for script review, pacing cuts, and complete privacy compliance.\n\nDrop a comment with AGENCIA to access the open-source companion repo!",
+    "pinnedComment": "Want the complete terminal agency setup with all 11 agents and 700 Remotion graphic presets? Comment AGENCIA below to get the direct GitHub kit link!"
+  }
+}
