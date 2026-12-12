@@ -1,20 +1,7 @@
 [
   {
-    "slug": "ep-cidade-parte-01",
-    "keyword": "CIDADE",
-    "titlePt": "Monte Sua Cidade IA #1: Começando com Zero Moradores",
-    "summaryPt": "Episódio #1 da série cumulativa Cidade Modo Autônomo (2026)! Todas as 0 casas já criadas seguem salvas no mapa. Comente como quer a sua casa para entrar na Parte 2!",
-    "format": "Short & Reel 9:16",
-    "kitPageUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-cidade-parte-01/",
-    "zipUrl": "https://diorgeclimaco132-creator.github.io/modo-autonomo-kits/kits/ep-cidade-parte-01/ep-cidade-parte-01-kit.zip",
-    "githubFolderUrl": "https://github.com/diorgeclimaco132-creator/modo-autonomo-kits/tree/main/kits/ep-cidade-parte-01",
-    "youtubeLongUrl": null,
-    "youtubeShortUrl": "https://youtu.be/wd7PBZhiXJw",
-    "instagramMediaId": "18087397034719134",
-    "publishedAt": "2026-12-12T17:04:03.756Z"
-  },
-  {
     "slug": "ep-prospeccao-fria-agente-ia",
+    "editorialFormat": "tech",
     "keyword": "OUTREACH",
     "titlePt": "Prospecção Fria Open Source: Adeus Mensalidade de R$ 500 em Ferramenta B2B",
     "summaryPt": "Pare de queimar dinheiro em plataformas de e-mail fechadas. Suba o Sellbird na sua própria VPS e tenha prospecção B2B hiper-personalizada a custo de centavos.",
@@ -25,10 +12,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/AKNHnJ3L0us",
     "instagramMediaId": "18116552345180607",
-    "publishedAt": "2026-12-12T12:08:58.750Z"
+    "publishedAt": "2026-12-12T12:09:00.646Z"
   },
   {
     "slug": "ep-nod-agente-desktop-n8n",
+    "editorialFormat": "tech",
     "keyword": "DESKTOP",
     "titlePt": "Agente Desktop do n8n: Cancela Assinaturas e Cobra Faturas Sozinho",
     "summaryPt": "Descubra como a engine desktop local baseada em Electron com Computer Use e container isolado permite ao n8n cancelar assinaturas predatórias e cobrar faturas sem vazar credenciais.",
@@ -39,10 +27,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/01dIMiJEtcM",
     "instagramMediaId": "17958960822037018",
-    "publishedAt": "2026-12-11T18:08:56.057Z"
+    "publishedAt": "2026-12-11T18:08:58.385Z"
   },
   {
     "slug": "ep-agencia-youtube-terminal-claude",
+    "editorialFormat": "tech",
     "keyword": "AGENCIA",
     "titlePt": "Agência de YouTube no Terminal: 11 Agentes Editando Vídeos por R$ 0,80",
     "summaryPt": "Como substituímos uma agência inteira de edição por onze agentes no terminal com Claude Code, Remotion e API oficial do YouTube por oitenta centavos.",
@@ -53,10 +42,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/wBB3jLedEtc",
     "instagramMediaId": "18115211422908625",
-    "publishedAt": "2026-12-11T12:09:39.910Z"
+    "publishedAt": "2026-12-11T12:09:42.150Z"
   },
   {
     "slug": "ep-agente-computador-pessoal-nod",
+    "editorialFormat": "tech",
     "keyword": "SANDBOX",
     "titlePt": "Nod: O Agente com Desktop Próprio em Sandbox que Cancela Assinaturas",
     "summaryPt": "Veja o Nod navegar por padrões escusos, cancelar assinaturas escondidas e conciliar boletos dentro de um desktop virtual em sandbox por centavos.",
@@ -67,10 +57,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/pc9vkyJN3zA",
     "instagramMediaId": "18224632435349132",
-    "publishedAt": "2026-12-10T18:09:41.318Z"
+    "publishedAt": "2026-12-10T18:09:43.885Z"
   },
   {
     "slug": "ep-agente-ia-whatsapp-vps",
+    "editorialFormat": "tech",
     "keyword": "AGENTE",
     "titlePt": "Agente Autônomo no WhatsApp que Vende e Cobra em VPS Barata",
     "summaryPt": "Como rodar um agente autônomo de inteligência artificial no WhatsApp para vender, emitir cobranças e recuperar faturas atrasadas na sua própria VPS gastando centavos.",
@@ -81,10 +72,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/7dBlXu3VFj8",
     "instagramMediaId": "18156814351538896",
-    "publishedAt": "2026-12-10T12:10:23.386Z"
+    "publishedAt": "2026-12-10T12:10:25.433Z"
   },
   {
     "slug": "ep-agente-ia-computador-proprio-nod",
+    "editorialFormat": "tech",
     "keyword": "EP",
     "titlePt": "Agente Autônomo com Computador Isolado Baixa Notas Fiscais por R$ 0,23",
     "summaryPt": "Pare de baixar extratos bancários e notas fiscais na mão. Veja como um agente autônomo dentro de uma máquina virtual isolada e descartável faz tudo por R$ 0,23 a rodada.",
@@ -95,10 +87,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/8W-ZEy-C3mM",
     "instagramMediaId": "18119809490017602",
-    "publishedAt": "2026-12-09T18:10:31.703Z"
+    "publishedAt": "2026-12-09T18:10:34.205Z"
   },
   {
     "slug": "ep-agente-ia-whatsapp-vendas-vps",
+    "editorialFormat": "tech",
     "keyword": "ZAP",
     "titlePt": "Agente de Vendas no WhatsApp Rodando em VPS Própria",
     "summaryPt": "Chega de pagar mensalidades abusivas em plataformas de WhatsApp. Aprenda a subir um agente autônomo de vendas e follow-up na sua própria VPS gastando centavos.",
@@ -109,10 +102,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/Yx6m6lcKXMU",
     "instagramMediaId": "17959039131039465",
-    "publishedAt": "2026-12-09T12:09:04.684Z"
+    "publishedAt": "2026-12-09T12:09:07.090Z"
   },
   {
     "slug": "test-v5-playwright-mcp",
+    "editorialFormat": "tech",
     "keyword": "NAVEGADOR",
     "titlePt": "Playwright MCP: Como o Claude Usa o Navegador Sozinho na Sua Empresa",
     "summaryPt": "Descubra como configurar o Playwright MCP no Claude para automatizar tarefas repetitivas no navegador, preenchimento de cadastros e extração de dados sem código.",
@@ -127,6 +121,7 @@
   },
   {
     "slug": "ep-edicao-video-autonoma-remotion",
+    "editorialFormat": "tech",
     "keyword": "REMOTION",
     "titlePt": "Pipeline de Edição Autônoma de Vídeo com Claude e Remotion na VPS",
     "summaryPt": "Como substituir a edição manual de vídeo compilando timelines React com Claude Code e Remotion headless em uma VPS econômica.",
@@ -137,10 +132,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/qSaXSyU-mwY",
     "instagramMediaId": "17883702081633416",
-    "publishedAt": "2026-12-08T18:09:09.224Z"
+    "publishedAt": "2026-12-08T18:09:11.459Z"
   },
   {
     "slug": "ep-whatsapp-vendedor-vps-24h",
+    "editorialFormat": "tech",
     "keyword": "ZAP24H",
     "titlePt": "Agente Comercial Autônomo no WhatsApp na Sua Própria VPS (Sem Mensalidade)",
     "summaryPt": "Como rodar um vendedor autônomo no WhatsApp em uma VPS própria usando MCP e Docker gastando centavos por venda em 2026.",
@@ -151,10 +147,11 @@
     "youtubeLongUrl": null,
     "youtubeShortUrl": "https://youtu.be/UKCs_W01k2M",
     "instagramMediaId": "17947584171383001",
-    "publishedAt": "2026-12-08T12:09:32.386Z"
+    "publishedAt": "2026-12-08T12:09:34.420Z"
   },
   {
     "slug": "ep-youtube-growth-produtora-remotion",
+    "editorialFormat": "tech",
     "keyword": "PRODUTORA",
     "titlePt": "Montei uma Produtora com 11 Agentes de IA em VPS de R$ 45,49/mês (Claude Code + Remotion + Paperclip)",
     "summaryPt": "Masterclass técnica completa mostrando como orquestrar 11 agentes de inteligência artificial com Paperclip, Claude Code no terminal headless e renderização programática em Remotion dentro de uma VPS simples de R$ 45,49/mês. Adeus Premiere travando: cada vídeo finalizado custa menos de R$ 0,20 em tokens e renderiza em 4 minutos.",
@@ -169,6 +166,7 @@
   },
   {
     "slug": "ep-deskvoice-secretaria-ia-pabx",
+    "editorialFormat": "tech",
     "keyword": "DESKVOICE",
     "titlePt": "PABX Asterisk com IA de Voz em Tempo Real por R$ 0,08 o Minuto",
     "summaryPt": "Como rodar uma secretária virtual autônoma com Asterisk e IA conversacional no seu servidor que atende ligações telefônicas e envia orçamentos no WhatsApp gastando R$ 0,08 por minuto.",
@@ -183,6 +181,7 @@
   },
   {
     "slug": "ep-03-firecrawl-deep-radar",
+    "editorialFormat": "tech",
     "keyword": "RADAR",
     "titlePt": "Crie um Radar de Concorrência Autônomo por R$ 25/mês",
     "summaryPt": "Como rodar o Firecrawl num VPS baratinho e extrair mudanças de preço, features e copy dos seus concorrentes no piloto automático.",
