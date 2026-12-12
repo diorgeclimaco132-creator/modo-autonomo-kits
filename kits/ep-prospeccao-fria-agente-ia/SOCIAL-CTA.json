@@ -1,0 +1,13 @@
+{
+  "keyword": "OUTREACH",
+  "pt": {
+    "reelCaption": "Cansado de pagar R$ 500/mês em plataformas de e-mail frio cheias de bloqueios e cobranças abusivas? 💸\n\nNeste vídeo montei um agente 100% open source que lê o site da empresa do seu prospecto, sintetiza o contexto de negócio com IA e prepara o rascunho perfeito com rotação de SMTP própria.\n\nCusto de servidor e API: menos de R$ 110/mês!\n\nComente OUTREACH aqui embaixo que eu te envio o link do repositório e o guia completo no seu direct. 🚀",
+    "youtubeDescription": "Neste episódio completo, você vai aprender a estruturar um pipeline profissional de prospecção fria B2B autônomo usando o Sellbird Agent, rodando em sua própria VPS Linux com Docker.\n\nChega de pagar mensalidades de R$ 500 ou R$ 800 em ferramentas de outreach. Agora em 2026 você pode rodar sua própria infraestrutura de rotação SMTP com enriquecimento web em tempo real.\n\nLinha de comando apresentada no vídeo:\n$ git clone https://github.com/sellbird/agent\n$ export ANTHROPIC_API_KEY=sk-ant-prod...\n$ docker compose up -d --build\n\nCustos reais estimados (2026):\n- VPS Cloud: R$ 32,00/mês\n- Domínios e caixas postais: R$ 58,00/mês\n- APIs de IA: ~R$ 18,50/mês\n\nComente OUTREACH para receber o template e a documentação completa.",
+    "pinnedComment": "Deixei o código de setup e o template de variáveis prontos no repositório. Comente OUTREACH para receber o material de apoio diretamente no seu direct!"
+  },
+  "en": {
+    "reelCaption": "Stop burning $100/mo on rigid B2B cold email SaaS platforms. 💸\n\nIn this video, we deploy a completely self-hosted AI outbound agent that scrapes target websites, drafts personalized emails, and routes them through automated SMTP rotation.\n\nTotal monthly running cost: around $21.\n\nComment OUTREACH below and I'll DM you the starter kit and repository! 🚀",
+    "youtubeDescription": "In this tutorial, discover how to set up an enterprise-grade self-hosted cold email outreach pipeline powered by AI agents and automated SMTP rotation.\n\nBy leveraging open source architectures in 2026, you can completely cut out overpriced sales automation subscriptions that charge $100+ per seat.\n\nCommands executed in this video:\n$ git clone https://github.com/sellbird/agent\n$ export ANTHROPIC_API_KEY=sk-ant-prod...\n$ docker compose up -d --build\n\nEstimated Monthly Stack Cost (2026):\n- VPS: $6.00/mo\n- Domains & mailboxes: $11.50/mo\n- Model API: ~$3.80/mo\n\nComment OUTREACH to get the full configuration templates and instructions.",
+    "pinnedComment": "All code templates and deployment scripts are available in the companion repo. Comment OUTREACH to get the direct access link!"
+  }
+}

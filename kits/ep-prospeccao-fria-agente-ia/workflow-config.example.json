@@ -1,0 +1,51 @@
+{
+  "name": "ep-prospeccao-fria-agente-ia",
+  "triggers": [
+    {
+      "id": "trigger-lead-queue",
+      "name": "Lista de Leads",
+      "type": "file_or_webhook",
+      "source": "data/queue/leads.csv"
+    }
+  ],
+  "tools": [
+    {
+      "id": "tool-site-scraper",
+      "name": "Varredura do Site",
+      "type": "headless_browser",
+      "timeoutMs": 15000
+    },
+    {
+      "id": "tool-smtp-rotator",
+      "name": "Motor de Rotação SMTP",
+      "type": "smtp_pool",
+      "maxPerMailboxDaily": 35
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-context-synthesizer",
+      "name": "Síntese de Contexto IA",
+      "model": "claude-3-5-sonnet-20241022",
+      "role": "Analisa o site do prospecto, detecta gargalos operacionais e redige abordagem comercial hiperpersonalizada."
+    }
+  ],
+  "outputs": [
+    {
+      "id": "output-tailored-draft",
+      "name": "Rascunho Sob Medida",
+      "destination": "staging_review_queue"
+    }
+  ],
+  "referenceRepos": [
+    "https://github.com/melgarafael/DeskcommCRM",
+    "https://github.com/melgarafael/youtube-growth",
+    "https://github.com/paperclipai/paperclip",
+    "https://github.com/DeskLabs-OpenSource/DeskVoice",
+    "https://github.com/n8n-io/nod",
+    "https://github.com/nightly-labs/openbot"
+  ],
+  "safety": {
+    "humanApprovalRequired": true
+  }
+}
